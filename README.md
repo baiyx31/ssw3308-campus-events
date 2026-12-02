@@ -1,5 +1,11 @@
-SSW3308 Lab-Campus Events Portal
-Environment
-OS: Windows 11
-Browser: any modern browser (tested on Microsoft Edge)
-Editor: Visual Studio Code
+# SSW3308 Campus Events Portal
+
+| Lab | Branch | Folder |
+| --- | --- | --- |
+| Lab 1 HTML | `main` (tag `lab1`) | `lab01-html/` |
+| Lab 2 Bootstrap | `lab2` | `lab02-bootstrap/` |
+| Lab 2b PHP form | `lab2b` | `lab2b/` |
+| Lab 3 Laravel server programming | `lab3` | `laravel/` |
+
+From Lab 3 onward the portal is one Laravel project in `laravel/`.
+See `laravel/README.md` for setup, run and test commands.

@@ -1,0 +1,9 @@
+== GET / ==
+200
+== GET /events/2 ==
+200
+== GET /events/999 ==
+Sorry, we could not find that page
+404
+== GET /events/abc ==
+404

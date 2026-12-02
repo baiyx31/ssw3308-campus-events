@@ -1,0 +1,18 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true                                                    0.01s  
+
+   PASS  Tests\Feature\EventPageTest
+  ✓ event list returns 200                                               0.24s  
+  ✓ known event detail returns 200                                       0.01s  
+  ✓ unknown event detail returns 404                                     0.02s  
+  ✓ non numeric event id returns 404                                     0.01s  
+  ✓ invalid registration redirects back with errors                      0.04s  
+  ✓ invalid registration never reaches confirmation                      0.01s  
+  ✓ valid registration shows confirmation                                0.01s  
+  ✓ confirmation page without valid submit redirects home                0.01s  
+  ✓ user input is escaped in output                                      0.01s  
+
+  Tests:    10 passed (36 assertions)
+  Duration: 0.45s
+

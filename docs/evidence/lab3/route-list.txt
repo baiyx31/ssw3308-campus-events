@@ -1,0 +1,8 @@
+
+  GET|HEAD   / .................................. home › EventController@index
+  GET|HEAD   events/{event} ............... events.show › EventController@show
+  POST       registrations registrations.store › RegistrationController@store
+  GET|HEAD   registrations/confirmation registrations.confirmation › Registra…
+
+                                                            Showing [4] routes
+
