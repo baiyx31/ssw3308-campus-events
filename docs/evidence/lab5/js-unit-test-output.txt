@@ -1,0 +1,19 @@
+
+> test:js
+> node --test tests/js/modules.test.js
+
+✔ no criteria shows every card (1.982635ms)
+✔ search is case-insensitive and trimmed (0.239409ms)
+✔ category and availability combine (0.310757ms)
+✔ count text covers the empty state (0.294933ms)
+✔ character counter text (0.176485ms)
+✔ availability messages for each state (0.258748ms)
+✔ fetchAvailability: success, HTTP error and invalid JSON (1.025539ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.051045

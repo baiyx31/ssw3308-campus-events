@@ -7,6 +7,8 @@
     {{-- Bootstrap 5.3.8 from the official CDN, loaded before our own CSS (same as Lab 2). --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link href="{{ asset('css/custom.css') }}" rel="stylesheet">
+    {{-- Lab 5: our JavaScript modules, bundled by Vite (type="module", deferred). --}}
+    @vite('resources/js/app.js')
 </head>
 <body>
     <a class="visually-hidden-focusable" href="#main">Skip to main content</a>

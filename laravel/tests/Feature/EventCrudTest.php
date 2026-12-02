@@ -22,6 +22,7 @@ class EventCrudTest extends TestCase
             'description' => 'Student robots on display.',
             'starts_at' => now()->addMonth()->format('Y-m-d\TH:i'),
             'venue' => 'Student Centre',
+            'category' => 'Career',
             'capacity' => 30,
             'status' => 'published',
         ], $overrides);

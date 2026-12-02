@@ -23,6 +23,7 @@ class Registration extends Model
         'name',
         'email',
         'attendance_mode',
+        'accessibility_needs',
     ];
 
     /**

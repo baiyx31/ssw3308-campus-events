@@ -5,6 +5,7 @@
         <p class="card-text small text-body-secondary mb-2">
             {{ $event->starts_at->format('j M Y, g:i A') }} &middot; {{ $event->venue }}
         </p>
+        <span class="badge text-bg-primary">{{ $event->category }}</span>
         @if ($event->remaining_capacity > 0)
             <span class="badge text-bg-success">{{ $event->remaining_capacity }} of {{ $event->capacity }} seats left</span>
         @else

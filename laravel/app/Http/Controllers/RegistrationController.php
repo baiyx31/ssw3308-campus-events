@@ -20,6 +20,10 @@ class RegistrationController extends Controller
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'attendance_mode' => $data['attendance_mode'],
+                // Needs only make sense for people attending in person.
+                'accessibility_needs' => $data['attendance_mode'] === 'in_person'
+                    ? ($data['accessibility_needs'] ?? null)
+                    : null,
             ]);
         } catch (RegistrationRejected $e) {
             return back()->withInput()->withErrors(['event_id' => $e->getMessage()]);

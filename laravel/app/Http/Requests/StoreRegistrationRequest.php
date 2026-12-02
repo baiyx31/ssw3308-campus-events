@@ -30,6 +30,7 @@ class StoreRegistrationRequest extends FormRequest
                 Rule::exists('events', 'id')->where('status', 'published'),
             ],
             'attendance_mode' => ['required', Rule::in(Registration::ATTENDANCE_MODES)],
+            'accessibility_needs' => ['nullable', 'string', 'max:300'],
             'terms' => ['accepted'],
         ];
     }
@@ -52,7 +53,11 @@ class StoreRegistrationRequest extends FormRequest
      */
     public function attributes(): array
     {
-        return ['event_id' => 'event', 'attendance_mode' => 'attendance mode'];
+        return [
+            'event_id' => 'event',
+            'attendance_mode' => 'attendance mode',
+            'accessibility_needs' => 'accessibility needs',
+        ];
     }
 
     protected function prepareForValidation(): void

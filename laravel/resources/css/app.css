@@ -1,11 +1,14 @@
-@import 'tailwindcss';
+/* Lab 5: small styles bundled by Vite. Bootstrap itself comes from the CDN in
+   resources/views/layouts/app.blade.php, and Lab 2 styles stay in public/css/custom.css. */
+[data-availability-status][data-state='loading'] {
+    color: #495057;
+}
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+[data-availability-status][data-state='success'] {
+    color: #146c43;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+[data-availability-status][data-state='empty'],
+[data-availability-status][data-state='error'] {
+    color: #b02a37;
 }

@@ -15,7 +15,7 @@ class RegistrationService
      * If any step fails, both the new registration and the seat change are
      * rolled back, so the data can never disagree.
      *
-     * @param  array{name: string, email: string, attendance_mode: string}  $data
+     * @param  array{name: string, email: string, attendance_mode: string, accessibility_needs?: string|null}  $data
      */
     public function register(int $eventId, array $data): Registration
     {

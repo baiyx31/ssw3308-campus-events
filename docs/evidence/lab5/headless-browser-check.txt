@@ -1,0 +1,30 @@
+Browser: 159.0.8154.6
+PASS | Bootstrap CSS loaded with matching SRI | visually-hidden position=absolute
+PASS | JS on: module loaded (form enhanced) | 7 cards
+PASS | Task 2 live search "hall" updates count + aria-live | Showing 1 of 7 events | live="Showing 1 of 7 events" | url=?q=hall
+PASS | Task 2 category Coding + Full | Showing 1 of 7 events -> Mini Coding Clinic
+PASS | Task 2 boundary: no match shows empty message | No events match these filters (0 of 7).
+PASS | Task 3 character counter | 96 characters left.
+PASS | Task 3 immediate hint for invalid email | Please include an '@' in the email address. 'not-an-email' is missing an '@'.
+PASS | Task 3 conditional attendance details | before=false in_person=true online=false disabledWhenHidden=true
+PASS | Task 3 native constraints kept | 
+PASS | Task 4 success state | 38 of 40 seats left.
+PASS | Task 4 empty state (full event) | This event is full. No seats left.
+PASS | Task 4 no selection clears status | ""
+PASS | JS on: no console errors | 
+PASS | Acceptance: rapid switch never shows stale availability | final="199 of 200 seats left." sequence=["Checking seats...","Checking seats...","199 of 200 seats left."] abortedRequests=1
+PASS | Rapid switch: no console errors | 
+PASS | Task 5 slow | first="Checking seats..." final="38 of 40 seats left." state=success consoleErrors=[]
+PASS | Task 5 404 | first="Checking seats..." final="Event not found." state=error consoleErrors=["console: Failed to load resource: the server responded with a status of 404 (Not Found)"]
+PASS | Task 5 422 | first="Checking seats..." final="Registration is closed for this event." state=error consoleErrors=["console: Failed to load resource: the server responded with a status of 422 (Unprocessable Content)"]
+PASS | Task 5 500 | first="Checking seats..." final="Server error." state=error consoleErrors=["console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"]
+PASS | Task 5 badjson | first="Checking seats..." final="The server sent a reply we could not read. Please try again." state=error consoleErrors=[]
+PASS | Task 5 offline / network failure | Network problem. Please check your connection.
+PASS | Offline: no uncaught errors | console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+PASS | Task 3 focus moves to server error summary (full event) | activeElement=error-summary | Please fix the following: Sorry, this event is full.
+PASS | JS off: all published events visible | 7 cards; Showing 7 of 7 events
+PASS | JS off: server-side filter form works | /?q=hall&category=Music&availability= -> Campus Music Festival | Showing 1 of 7 events
+PASS | JS off: attendance details still visible | 
+PASS | JS off: registration submits and confirms | /registrations/confirmation
+
+27 passed, 0 failed

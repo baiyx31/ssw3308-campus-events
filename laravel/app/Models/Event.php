@@ -15,6 +15,8 @@ class Event extends Model
 
     public const STATUSES = ['draft', 'published', 'cancelled', 'completed'];
 
+    public const CATEGORIES = ['Coding', 'Music', 'Sports', 'Arts', 'Career', 'Wellness'];
+
     /**
      * remaining_capacity is NOT fillable: only the server changes it.
      *
@@ -25,6 +27,7 @@ class Event extends Model
         'description',
         'starts_at',
         'venue',
+        'category',
         'capacity',
         'status',
     ];

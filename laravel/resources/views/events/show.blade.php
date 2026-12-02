@@ -18,6 +18,8 @@
             <dd class="col-sm-9">{{ $event->starts_at->format('l, j F Y, g:i A') }}</dd>
             <dt class="col-sm-3">Venue</dt>
             <dd class="col-sm-9">{{ $event->venue }}</dd>
+            <dt class="col-sm-3">Category</dt>
+            <dd class="col-sm-9">{{ $event->category }}</dd>
             <dt class="col-sm-3">Seats left</dt>
             <dd class="col-sm-9">{{ $event->remaining_capacity }} of {{ $event->capacity }}</dd>
         </dl>

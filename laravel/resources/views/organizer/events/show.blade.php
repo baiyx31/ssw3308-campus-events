@@ -14,6 +14,7 @@
         <dt class="col-sm-3">Status</dt><dd class="col-sm-9">{{ ucfirst($event->status) }}</dd>
         <dt class="col-sm-3">Starts</dt><dd class="col-sm-9">{{ $event->starts_at->format('l, j F Y, g:i A') }}</dd>
         <dt class="col-sm-3">Venue</dt><dd class="col-sm-9">{{ $event->venue }}</dd>
+        <dt class="col-sm-3">Category</dt><dd class="col-sm-9">{{ $event->category }}</dd>
         <dt class="col-sm-3">Capacity</dt><dd class="col-sm-9">{{ $event->capacity }} ({{ $event->remaining_capacity }} left)</dd>
         <dt class="col-sm-3">Description</dt><dd class="col-sm-9">{{ $event->description }}</dd>
     </dl>

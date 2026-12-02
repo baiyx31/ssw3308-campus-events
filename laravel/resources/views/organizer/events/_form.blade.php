@@ -37,6 +37,15 @@
         @error('venue')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
     <div class="col-12 col-md-6">
+        <label for="category" class="form-label">Category</label>
+        <select id="category" name="category" required class="form-select @error('category') is-invalid @enderror">
+            @foreach (\App\Models\Event::CATEGORIES as $category)
+                <option value="{{ $category }}" @selected(old('category', $event->category) === $category)>{{ $category }}</option>
+            @endforeach
+        </select>
+        @error('category')<div class="invalid-feedback">{{ $message }}</div>@enderror
+    </div>
+    <div class="col-12 col-md-6">
         <label for="capacity" class="form-label">Capacity</label>
         <input type="number" id="capacity" name="capacity" min="1" max="5000" required
                value="{{ old('capacity', $event->capacity) }}" class="form-control @error('capacity') is-invalid @enderror">

@@ -23,6 +23,7 @@ class EventFactory extends Factory
             'description' => fake()->sentence(14),
             'starts_at' => fake()->dateTimeBetween('+1 week', '+4 months')->format('Y-m-d H:i:00'),
             'venue' => fake()->randomElement(['Main University Hall', 'Library Seminar Room', 'Engineering Block, Lab 3', 'Student Centre', 'Main Sports Field']),
+            'category' => fake()->randomElement(Event::CATEGORIES),
             'capacity' => $capacity,
             'remaining_capacity' => $capacity,
             'status' => 'published',

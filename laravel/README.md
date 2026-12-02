@@ -1,94 +1,84 @@
-# Campus Events Portal — SSW3308 Lab 4
+# Campus Events Portal — SSW3308 Lab 5
 
 ## What I did
 
-In this lab the events and registrations are saved in a MySQL database.
-Organizers can create, view, edit and delete events at `/organizer/events`.
-When a student registers, the app saves the registration and takes one seat
-at the same time, so an event can never have more people than seats.
+In this lab I added JavaScript to the Lab 4 app. The JavaScript is split into
+modules and built with Vite.
+
+The page still works without JavaScript. If JavaScript is turned off, I can
+still browse, filter and register, because Laravel does the same work on the server.
 
 The home page still has the About section, Featured Events and the
 Event Schedule table from the earlier labs.
 
 ## What I used
 
-- PHP 8.2.12 and MariaDB 10.4.32 (both from XAMPP)
-- Composer 2.11.3
-- Laravel 12
+- PHP 8.2.12 and MariaDB 10.4.32 (XAMPP)
+- Composer 2.11.3, Laravel 12
+- Node.js and npm (Vite 7 needs Node 20.19 or newer)
 - Bootstrap 5.3.8 from the CDN
-
-## Database user
-
-I made my own database user that can only use the `campus_events` database
-(run once as root):
-
-```sql
-CREATE DATABASE campus_events CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'campus_app'@'localhost' IDENTIFIED BY 'choose-a-local-password';
-CREATE USER 'campus_app'@'127.0.0.1' IDENTIFIED BY 'choose-a-local-password';
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES
-  ON campus_events.* TO 'campus_app'@'localhost', 'campus_app'@'127.0.0.1';
-```
-
-The real password is only in my `.env` file. `.env` is not uploaded to GitHub.
 
 ## How to run
 
 ```
-git checkout lab4
+git checkout lab5
 cd laravel
 composer install
+npm install
 copy .env.example .env
 php artisan key:generate
 ```
 
-Put my database password in `.env` (`DB_PASSWORD=`), then:
+Put my database password in `.env`, then:
 
 ```
 php artisan migrate:fresh --seed
+npm run build
 php artisan serve
 ```
 
-The seed makes 12 fake events in different states, some registrations,
-and one event that is already full.
+The database user is the same as Lab 4. This lab adds `events.category`
+and `registrations.accessibility_needs`.
 
-## Tables
+## What the JavaScript does
 
-- `events`: title, description, date, venue, capacity, seats left, status
-- `registrations`: event, name, email, attendance mode
-- `registrations.event_id` is a foreign key to `events`. If an event is deleted,
-  its registrations are deleted too, so there are no orphan rows.
-- The same email cannot register for the same event twice (unique key).
+- Search, category and "seats" filters change the cards right away and show how many are left.
+- Some text boxes show how many characters are left.
+- The email box shows a hint when the email looks wrong.
+- "In person" shows an extra box for needs. "Online" hides it.
+- Choosing an event asks the server how many seats are left (`fetch`).
+- If the form fails, the error box gets focus.
 
 ## Where things are
 
-- Migrations: `database/migrations/`
-- Models: `app/Models/Event.php`, `app/Models/Registration.php`
-- Fake data: `database/factories/`, `database/seeders/DatabaseSeeder.php`
-- Organizer pages: `app/Http/Controllers/EventController.php`, `resources/views/organizer/events/`
-- Registration with the seat check: `app/Services/RegistrationService.php`
-- The public pages moved to `PortalController`. They work the same as Lab 3.
+- `resources/js/app.js` loads the modules
+- `resources/js/modules/event-filter.js` filters the cards
+- `resources/js/modules/registration-form.js` counters, hints, extra box, seats
+- `resources/js/modules/api.js` the `fetch` code
+- `app/Http/Controllers/AvailabilityController.php` sends the seat numbers as JSON
+- `manual-test.md` my browser checks
 
 ## Tests
 
 ```
 php artisan test
+npm run test:js
+npm run build
 ```
 
-All 34 tests pass. The tests use their own fake data, not my real database.
+48 PHP tests and 7 JavaScript tests pass.
 
-## Things I checked by hand
+## Testing errors
 
-- Creating an event with an empty title shows errors.
-- Edit and delete work. Delete asks me to confirm first.
-- An event with 3 seats takes 3 people. The 4th person is told it is full.
-- The same email cannot register twice.
-- In SQL, inserting a duplicate or a registration for an event that does not
-  exist is refused by MySQL.
+I can add `?simulate=slow`, `404`, `422`, `500` or `badjson` to the address
+to see what happens when the server is slow or sends something wrong.
+This only works on my own computer.
 
 ## Problems I had
 
-- Two people could take the last seat at the same time. I put the seat check
-  and the insert in one transaction and lock the event row first.
-- I was not sure the transaction really rolls back. One test makes the second
-  step fail on purpose and checks that nothing was saved.
+- When I clicked between events fast, an old answer sometimes came back late.
+  I cancel the old request now, so only the newest numbers show.
+- At first the JavaScript could only filter the cards the server already sent.
+  Now the server sends all cards and only hides the ones that do not match,
+  so both ways use the same list.
+- I only use `textContent` to put text on the page, never `innerHTML`.

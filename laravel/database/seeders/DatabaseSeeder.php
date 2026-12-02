@@ -15,22 +15,23 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $classics = [
-            ['Tech Hackathon 2026', 'A 24-hour programming competition for students.', 'Engineering Block, Lab 3', 40],
-            ['Campus Music Festival', 'Live music performances held at the university hall.', 'Main University Hall', 120],
-            ['Sports Day', 'Inter-faculty sports competition on the main field.', 'Main Sports Field', 200],
+            ['Tech Hackathon 2026', 'A 24-hour programming competition for students.', 'Engineering Block, Lab 3', 40, 'Coding'],
+            ['Campus Music Festival', 'Live music performances held at the university hall.', 'Main University Hall', 120, 'Music'],
+            ['Sports Day', 'Inter-faculty sports competition on the main field.', 'Main Sports Field', 200, 'Sports'],
         ];
 
-        foreach ($classics as $i => [$title, $description, $venue, $capacity]) {
+        foreach ($classics as $i => [$title, $description, $venue, $capacity, $category]) {
             Event::factory()->withCapacity($capacity)->create([
                 'title' => $title,
                 'description' => $description,
                 'venue' => $venue,
+                'category' => $category,
                 'starts_at' => now()->addWeeks($i + 2)->setTime(9 + $i * 3, 0),
             ]);
         }
 
         Event::factory()->count(3)->create();                                     // 3 more published
-        Event::factory()->withCapacity(5)->create(['title' => 'Mini Coding Clinic']); // will be full
+        Event::factory()->withCapacity(5)->create(['title' => 'Mini Coding Clinic', 'category' => 'Coding']); // will be full
         Event::factory()->count(2)->draft()->create();
         Event::factory()->count(2)->cancelled()->create();
         Event::factory()->completed()->create();                                   // total = 12

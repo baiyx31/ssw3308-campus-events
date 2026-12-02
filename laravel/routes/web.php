@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\RegistrationController;
@@ -11,6 +12,11 @@ Route::get('/', [PortalController::class, 'home'])->name('home');
 Route::get('/events/{event}', [PortalController::class, 'show'])
     ->whereNumber('event')
     ->name('events.show');
+
+// JSON: remaining seats for one event (used by JavaScript, Lab 5)
+Route::get('/events/{event}/availability', AvailabilityController::class)
+    ->whereNumber('event')
+    ->name('events.availability');
 
 Route::post('/registrations', [RegistrationController::class, 'store'])
     ->name('registrations.store');
