@@ -22,6 +22,7 @@
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Events</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#register">Register</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('organizer.events.index') }}">Organizer</a></li>
                     </ul>
                 </div>
             </div>
@@ -29,6 +30,9 @@
     </header>
 
     <main id="main" class="container py-4">
+        @if (session('success'))
+            <div class="alert alert-success" role="status">{{ session('success') }}</div>
+        @endif
         @yield('content')
     </main>
 

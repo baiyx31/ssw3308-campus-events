@@ -2,39 +2,37 @@
 
 namespace App\Http\Controllers;
 
+use App\Exceptions\RegistrationRejected;
 use App\Http\Requests\StoreRegistrationRequest;
-use App\Support\EventCatalog;
+use App\Models\Registration;
+use App\Services\RegistrationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class RegistrationController extends Controller
 {
-    /**
-     * POST /registrations — only reached when StoreRegistrationRequest passes.
-     * Invalid input is redirected back automatically with old input + errors.
-     * Lab 3 does not store anything; Lab 4 adds the database.
-     */
-    public function store(StoreRegistrationRequest $request): RedirectResponse
+    public function store(StoreRegistrationRequest $request, RegistrationService $service): RedirectResponse
     {
         $data = $request->validated();
 
-        $request->session()->flash('registration', [
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'event' => EventCatalog::find((int) $data['event_id']),
-            'attendance_mode' => $data['attendance_mode'],
-        ]);
+        try {
+            $registration = $service->register((int) $data['event_id'], [
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'attendance_mode' => $data['attendance_mode'],
+            ]);
+        } catch (RegistrationRejected $e) {
+            return back()->withInput()->withErrors(['event_id' => $e->getMessage()]);
+        }
 
-        return redirect()->route('registrations.confirmation');
+        return redirect()->route('registrations.confirmation')
+            ->with('registration_id', $registration->id);
     }
 
-    /**
-     * GET /registrations/confirmation — only shows data from a valid submit.
-     * Opening it directly (no valid submit) sends the visitor home.
-     */
     public function confirmation(): View|RedirectResponse
     {
-        $registration = session('registration');
+        $id = session('registration_id');
+        $registration = $id ? Registration::with('event')->find($id) : null;
 
         if ($registration === null) {
             return redirect()->route('home');

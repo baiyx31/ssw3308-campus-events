@@ -1,13 +1,14 @@
 <?php
 
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\PortalController;
 use App\Http\Controllers\RegistrationController;
 use Illuminate\Support\Facades\Route;
 
-// Every route is named and handled by a controller (no logic in closures).
-Route::get('/', [EventController::class, 'index'])->name('home');
+// Public pages (students)
+Route::get('/', [PortalController::class, 'home'])->name('home');
 
-Route::get('/events/{event}', [EventController::class, 'show'])
+Route::get('/events/{event}', [PortalController::class, 'show'])
     ->whereNumber('event')
     ->name('events.show');
 
@@ -16,3 +17,12 @@ Route::post('/registrations', [RegistrationController::class, 'store'])
 
 Route::get('/registrations/confirmation', [RegistrationController::class, 'confirmation'])
     ->name('registrations.confirmation');
+
+// Organizer CRUD (accounts and authorization are added in Lab 7)
+Route::prefix('organizer')->name('organizer.')->group(function () {
+    Route::get('events/{event}/delete', [EventController::class, 'confirmDelete'])
+        ->whereNumber('event')
+        ->name('events.delete');
+
+    Route::resource('events', EventController::class)->whereNumber('event');
+});

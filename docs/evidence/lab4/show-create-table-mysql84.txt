@@ -1,0 +1,58 @@
+-- MySQL server:
+8.4.11
+*************************** 1. row ***************************
+       Table: events
+Create Table: CREATE TABLE `events` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `starts_at` datetime NOT NULL,
+  `venue` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `capacity` smallint unsigned NOT NULL,
+  `remaining_capacity` smallint unsigned NOT NULL,
+  `status` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'draft',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `events_starts_at_index` (`starts_at`),
+  KEY `events_status_index` (`status`)
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+*************************** 1. row ***************************
+       Table: registrations
+Create Table: CREATE TABLE `registrations` (
+  `id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `event_id` bigint unsigned NOT NULL,
+  `name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `attendance_mode` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `registrations_event_id_email_unique` (`event_id`,`email`),
+  KEY `registrations_email_index` (`email`),
+  CONSTRAINT `registrations_event_id_foreign` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+status	n
+cancelled	2
+completed	1
+draft	2
+published	7
+title	capacity	remaining_capacity	regs
+Tech Hackathon 2026	40	39	1
+Campus Music Festival	120	117	3
+Sports Day	200	199	1
+Language Meetup	28	26	2
+Astronomy Fair	29	25	4
+Poetry Workshop	23	18	5
+Mini Coding Clinic	5	0	5
+Design Night	61	61	0
+Cloud Workshop	50	50	0
+Cooking Clinic	62	62	0
+Art Clinic	66	66	0
+History Meetup	34	34	0
+-- Constraint checks:
+ERROR 1062 (23000) at line 1: Duplicate entry '1-lance.ruecker@example.net' for key 'registrations.registrations_event_id_email_unique'
+ERROR 1452 (23000) at line 1: Cannot add or update a child row: a foreign key constraint fails (`campus_events`.`registrations`, CONSTRAINT `registrations_event_id_foreign` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON DELETE CASCADE)
+ERROR 1690 (22003) at line 1: BIGINT UNSIGNED value is out of range in '(`campus_events`.`events`.`remaining_capacity` - 1000)'
+-- least privilege: cannot touch mysql schema
+ERROR 1142 (42000) at line 1: SELECT command denied to user 'campus_app'@'localhost' for table 'user'

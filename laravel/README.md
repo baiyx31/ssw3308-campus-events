@@ -1,77 +1,94 @@
-# Campus Events Portal — SSW3308 Lab 3
+# Campus Events Portal — SSW3308 Lab 4
 
 ## What I did
 
-In this lab I moved my Campus Events Portal into a Laravel 12 project.
-Now the pages come from routes, controllers and Blade views, not from one
-HTML file.
+In this lab the events and registrations are saved in a MySQL database.
+Organizers can create, view, edit and delete events at `/organizer/events`.
+When a student registers, the app saves the registration and takes one seat
+at the same time, so an event can never have more people than seats.
 
-The events are still fake data in a PHP array (`app/Support/EventCatalog.php`).
-Nothing is saved yet. Saving to a database is Lab 4.
-
-The home page still has everything from Lab 1 and Lab 2: the About section with
-the UPM emblem and link, Featured Events, and the Event Schedule table.
+The home page still has the About section, Featured Events and the
+Event Schedule table from the earlier labs.
 
 ## What I used
 
-- PHP 8.2.12 (from XAMPP)
+- PHP 8.2.12 and MariaDB 10.4.32 (both from XAMPP)
 - Composer 2.11.3
 - Laravel 12
-- Bootstrap 5.3.8 from the CDN, same as Lab 2
-- No database and no Node.js needed for this lab
+- Bootstrap 5.3.8 from the CDN
+
+## Database user
+
+I made my own database user that can only use the `campus_events` database
+(run once as root):
+
+```sql
+CREATE DATABASE campus_events CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'campus_app'@'localhost' IDENTIFIED BY 'choose-a-local-password';
+CREATE USER 'campus_app'@'127.0.0.1' IDENTIFIED BY 'choose-a-local-password';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES
+  ON campus_events.* TO 'campus_app'@'localhost', 'campus_app'@'127.0.0.1';
+```
+
+The real password is only in my `.env` file. `.env` is not uploaded to GitHub.
 
 ## How to run
 
 ```
-git clone https://github.com/baiyx31/ssw3308-campus-events.git
-cd ssw3308-campus-events
-git checkout lab3
+git checkout lab4
 cd laravel
 composer install
 copy .env.example .env
 php artisan key:generate
+```
+
+Put my database password in `.env` (`DB_PASSWORD=`), then:
+
+```
+php artisan migrate:fresh --seed
 php artisan serve
 ```
 
-Then open http://127.0.0.1:8000 in the browser.
+The seed makes 12 fake events in different states, some registrations,
+and one event that is already full.
 
-## Pages
+## Tables
 
-| Address | What it shows |
-| --- | --- |
-| `/` | Home page with the three events and the registration form |
-| `/events/{id}` | Details of one event |
-| `/registrations` (POST) | Checks the registration form |
-| `/registrations/confirmation` | Shows what I registered |
+- `events`: title, description, date, venue, capacity, seats left, status
+- `registrations`: event, name, email, attendance mode
+- `registrations.event_id` is a foreign key to `events`. If an event is deleted,
+  its registrations are deleted too, so there are no orphan rows.
+- The same email cannot register for the same event twice (unique key).
 
 ## Where things are
 
-- Routes: `routes/web.php`
-- Controllers: `app/Http/Controllers/EventController.php`, `RegistrationController.php`
-- Views: `resources/views/` (layout, event pages, form, and my own 404 page)
-- Form checking: `app/Http/Requests/StoreRegistrationRequest.php`
-- Tests: `tests/Feature/EventPageTest.php`, `tests/Feature/EarlierLabContentTest.php`
+- Migrations: `database/migrations/`
+- Models: `app/Models/Event.php`, `app/Models/Registration.php`
+- Fake data: `database/factories/`, `database/seeders/DatabaseSeeder.php`
+- Organizer pages: `app/Http/Controllers/EventController.php`, `resources/views/organizer/events/`
+- Registration with the seat check: `app/Services/RegistrationService.php`
+- The public pages moved to `PortalController`. They work the same as Lab 3.
 
 ## Tests
 
 ```
 php artisan test
-php artisan route:list --except-vendor
 ```
 
-All 15 tests pass. The tests do not need a database.
+All 34 tests pass. The tests use their own fake data, not my real database.
 
 ## Things I checked by hand
 
-- `/events/999` shows my friendly 404 page, not a blank page.
-- Sending the form empty shows red errors, and nothing goes to the confirmation page.
-- A wrong email shows an error and keeps what I typed.
-- Typing `<script>alert(1)</script>` as the name just shows the text. It does not run.
-- Opening `/registrations/confirmation` directly sends me back to the home page.
+- Creating an event with an empty title shows errors.
+- Edit and delete work. Delete asks me to confirm first.
+- An event with 3 seats takes 3 people. The 4th person is told it is full.
+- The same email cannot register twice.
+- In SQL, inserting a duplicate or a registration for an event that does not
+  exist is refused by MySQL.
 
 ## Problems I had
 
-- At first I did not know where Laravel checks the form. I learned that a
-  Form Request checks it before the controller runs, so bad data never gets in.
-- If I opened the confirmation page directly, it tried to show a registration
-  that never happened. I made the controller send me back home in that case.
+- Two people could take the last seat at the same time. I put the seat check
+  and the insert in one transaction and lock the event row first.
+- I was not sure the transaction really rolls back. One test makes the second
+  step fail on purpose and checks that nothing was saved.

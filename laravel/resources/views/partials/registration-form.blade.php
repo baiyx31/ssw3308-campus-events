@@ -39,7 +39,7 @@
                     @error('event_id') aria-describedby="event-error" aria-invalid="true" @enderror>
                 <option value="">Choose an event...</option>
                 @foreach ($events as $option)
-                    <option value="{{ $option['id'] }}" @selected((string) $chosenEvent === (string) $option['id'])>{{ $option['title'] }}</option>
+                    <option value="{{ $option->id }}" @selected((string) $chosenEvent === (string) $option->id)>{{ $option->title }}{{ $option->remaining_capacity < 1 ? ' (full)' : '' }}</option>
                 @endforeach
             </select>
             @error('event_id')<div id="event-error" class="invalid-feedback">{{ $message }}</div>@enderror

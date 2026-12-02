@@ -1,0 +1,51 @@
+=== DB_CONNECTION=mysql on MariaDB 10.4.32 ===
+  Creating migration table ...................................... 10.16ms DONE
+  0001_01_01_000000_create_users_table .......................... 11.48ms DONE
+  0001_01_01_000001_create_cache_table ........................... 6.20ms DONE
+  0001_01_01_000002_create_jobs_table ........................... 11.60ms DONE
+  2026_12_01_000100_create_events_table .......................... 5.34ms DONE
+  2026_12_01_000200_create_registrations_table .................. 10.50ms DONE
+   INFO  Seeding database.  
+  Tests:    28 passed (138 assertions)
+=== DB_CONNECTION=mariadb on MariaDB 10.4.32 ===
+  Dropping all tables ........................................... 14.49ms DONE
+  Creating migration table ....................................... 5.53ms DONE
+  0001_01_01_000000_create_users_table .......................... 10.83ms DONE
+  0001_01_01_000001_create_cache_table ........................... 5.96ms DONE
+  0001_01_01_000002_create_jobs_table ............................ 9.67ms DONE
+  2026_12_01_000100_create_events_table .......................... 6.37ms DONE
+  2026_12_01_000200_create_registrations_table .................. 11.48ms DONE
+   INFO  Seeding database.  
+  Tests:    28 passed (138 assertions)
+=== XAMPP-style: root with empty password ===
+migrations DONE lines: 7
+*************************** 1. row ***************************
+       Table: registrations
+Create Table: CREATE TABLE `registrations` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `event_id` bigint(20) unsigned NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `attendance_mode` varchar(20) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `registrations_event_id_email_unique` (`event_id`,`email`),
+  KEY `registrations_email_index` (`email`),
+  CONSTRAINT `registrations_event_id_foreign` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+=== Live CRUD over HTTP, .env DB_PORT=3308 (MariaDB 10.4.32) ===
+1 READ   GET /organizer/events -> 200 
+2 CREATE invalid (empty title, capacity 0) -> 302 http://127.0.0.1:8002/organizer/events/create
+3 CREATE valid -> 302 http://127.0.0.1:8002/organizer/events/13
+4 READ   GET /organizer/events/13 -> 200 
+5 UPDATE PUT capacity 3, new title -> 302 http://127.0.0.1:8002/organizer/events/13
+6 REGISTER a@example.test -> 302 http://127.0.0.1:8002/registrations/confirmation
+6 REGISTER b@example.test -> 302 http://127.0.0.1:8002/registrations/confirmation
+6 REGISTER c@example.test -> 302 http://127.0.0.1:8002/registrations/confirmation
+6 REGISTER d@example.test -> 302 http://127.0.0.1:8002/events/13
+7 DUPLICATE a@example.test -> 302 http://127.0.0.1:8002/events/13
+8 DELETE confirm page GET /organizer/events/13/delete -> 200 
+9 DELETE -> 302 http://127.0.0.1:8002/organizer/events
+10 READ deleted -> 404 
+ID=13

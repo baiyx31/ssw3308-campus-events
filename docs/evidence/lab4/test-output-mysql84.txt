@@ -1,0 +1,38 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\EventCrudTest
+  ✓ index is paginated and keeps filters                                 0.51s  
+  ✓ show displays event and registrations                                0.02s  
+  ✓ store creates event with full free seats                             0.03s  
+  ✓ store rejects invalid input and repopulates form                     0.02s  
+  ✓ update changes event and recalculates free seats                     0.04s  
+  ✓ update rejects capacity below registrations                          0.02s  
+  ✓ delete requires a confirmation page first                            0.02s  
+  ✓ destroy deletes event and cascades registrations                     0.02s  
+  ✓ unknown event returns 404 for organizer pages                        0.02s  
+  ✓ successful registration is saved and takes a seat                    0.03s  
+  ✓ duplicate registration is rejected                                   0.02s  
+  ✓ service rejects duplicate even without form validation               0.02s  
+  ✓ full event is rejected                                               0.03s  
+  ✓ draft or cancelled event cannot be registered                        0.02s  
+  ✓ transaction rolls back when second operation fails                   0.02s  
+  ✓ database unique key blocks duplicate rows                            0.01s  
+  ✓ seeder creates 12 events without exceeding capacity                  0.04s  
+
+   PASS  Tests\Feature\EventPageTest
+  ✓ event list returns 200                                               0.03s  
+  ✓ known event detail returns 200                                       0.02s  
+  ✓ unknown event detail returns 404                                     0.02s  
+  ✓ draft event detail returns 404                                       0.01s  
+  ✓ non numeric event id returns 404                                     0.01s  
+  ✓ invalid registration redirects back with errors                      0.02s  
+  ✓ invalid registration never reaches confirmation                      0.02s  
+  ✓ valid registration shows confirmation                                0.03s  
+  ✓ confirmation page without valid submit redirects home                0.01s  
+  ✓ user input is escaped in output                                      0.02s  
+
+  Tests:    28 passed (138 assertions)
+  Duration: 1.19s
+
