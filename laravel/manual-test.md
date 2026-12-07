@@ -10,9 +10,10 @@
 | Script | `docs/evidence/lab5/headless-browser-check.mjs` |
 | Raw output | `docs/evidence/lab5/headless-browser-check.txt` (27 passed, 0 failed) |
 
-The "Actual" column only contains what that run really showed. Rows marked
-**To verify on my laptop** were not tested in a normal desktop browser yet; I will
-fill them in after testing on Windows (Chrome or Edge, with DevTools open).
+The "Actual" column only contains what that run really showed. Rows 24–27 need a
+person at a normal desktop browser, so I tested them myself on my Windows laptop
+(Microsoft Edge, DevTools open, Windows Narrator) on 7 December 2026, with the
+project running locally on XAMPP PHP 8.2.12 and MariaDB 10.4.32.
 
 Note: the VM's browser could not reach the jsDelivr CDN, so for this run the same
 Bootstrap 5.3.8 files were served from a local copy whose SHA-384 hashes match the
@@ -50,10 +51,10 @@ environment (feature test `test_failure_simulation_is_disabled_outside_local`).
 | 21 | JS off: filter | Search `hall`, Category `Music`, click Filter | Page reloads with server-side filter | URL `/?q=hall&category=Music&availability=`, only Campus Music Festival, "Showing 1 of 7 events" |
 | 22 | JS off: form | Fill the form (In person + needs), Register | Saved, confirmation page | Redirected to `/registrations/confirmation`, "Registration confirmed" |
 | 23 | JS off: details | Look at the form | Both attendance notes visible | Both visible |
-| 24 | Keyboard only | Tab through filter and form, use Space/Enter | Visible focus, everything reachable | **To verify on my laptop** |
-| 25 | Screen reader | NVDA/Narrator reads the live count and seat status | Announced politely | **To verify on my laptop** |
-| 26 | Chrome DevTools "Slow 4G" throttling | Choose events quickly | Loading text, no stale result | **To verify on my laptop** (rows 13–14 used scripted delays instead) |
-| 27 | Windows Chrome/Edge console | Open DevTools Console during rows 1–23 | No uncaught error | **To verify on my laptop** |
+| 24 | Keyboard only | Tab through filter and form, use Space/Enter | Visible focus, everything reachable | Laptop (Edge): focus ring visible on every control; search, selects, Clear, radios, checkbox and Register all reachable and usable with Tab/Space/Enter |
+| 25 | Screen reader | NVDA/Narrator reads the live count and seat status | Announced politely | Laptop (Narrator): read the updated event count after typing `hall` and the seat status after choosing an event, without interrupting |
+| 26 | Chrome DevTools "Slow 4G" throttling | Choose events quickly | Loading text, no stale result | Laptop (Edge, Slow 4G): "Checking seats..." shown while waiting; after switching events quickly, only the last chosen event's seats were shown |
+| 27 | Windows Chrome/Edge console | Open DevTools Console during rows 1–23 | No uncaught error | Laptop (Edge): no red errors during normal use; only the expected "Failed to load resource" lines for the 404/422/500 simulations |
 
 ## Automated checks that support this matrix
 
