@@ -1,2 +1,5 @@
+DB_CONNECTION=mysql (MariaDB 10.4.32):   Tests:    48 passed (233 assertions)
+
+Earlier run, before tests/Feature/EarlierLabContentTest.php was added:
 DB_CONNECTION=mysql port 3307 (MySQL 8.4.11):   Tests:    42 passed (207 assertions)
 DB_CONNECTION=mysql port 3308 (MariaDB 10.4.32):   Tests:    42 passed (207 assertions)

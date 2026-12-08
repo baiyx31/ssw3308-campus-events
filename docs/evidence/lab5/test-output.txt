@@ -3,32 +3,40 @@
   ✓ that true is true
 
    PASS  Tests\Feature\ClientScriptingTest
-  ✓ availability endpoint returns remaining seats as json                0.37s  
-  ✓ full event reports zero remaining                                    0.02s  
-  ✓ unknown event returns 404 json                                       0.02s  
+  ✓ availability endpoint returns remaining seats as json                0.24s  
+  ✓ full event reports zero remaining                                    0.01s  
+  ✓ unknown event returns 404 json                                       0.01s  
   ✓ closed event returns 422 with message                                0.01s  
   ✓ failure simulation is disabled outside local                         0.01s  
   ✓ failure simulation works in local for manual tests                   0.02s  
-  ✓ server side filter works without javascript                          0.04s  
+  ✓ server side filter works without javascript                          0.03s  
   ✓ invalid filter values are ignored                                    0.01s  
   ✓ pages have no inline event handlers and load the module              0.03s  
   ✓ javascript sources avoid inline handlers globals and inner html      0.01s  
   ✓ registration form keeps native constraints and enhancement hooks     0.01s  
-  ✓ in person needs are saved and online needs are dropped               0.04s  
+  ✓ in person needs are saved and online needs are dropped               0.03s  
   ✓ needs longer than 300 characters are rejected with error summary     0.02s  
   ✓ event text is escaped not inserted as html                           0.01s  
 
+   PASS  Tests\Feature\EarlierLabContentTest
+  ✓ home keeps lab1 about section and links                              0.02s  
+  ✓ home keeps lab1 emblem image with alt text                           0.02s  
+  ✓ home keeps lab2 responsive schedule table                            0.01s  
+  ✓ schedule lists the same published events as the cards                0.01s  
+  ✓ navbar keeps lab2 section links                                      0.01s  
+  ✓ seeded classic events keep the lab2 descriptions and venues          0.03s  
+
    PASS  Tests\Feature\EventCrudTest
   ✓ index is paginated and keeps filters                                 0.02s  
-  ✓ show displays event and registrations                                0.02s  
+  ✓ show displays event and registrations                                0.01s  
   ✓ store creates event with full free seats                             0.02s  
-  ✓ store rejects invalid input and repopulates form                     0.01s  
+  ✓ store rejects invalid input and repopulates form                     0.02s  
   ✓ update changes event and recalculates free seats                     0.02s  
   ✓ update rejects capacity below registrations                          0.02s  
   ✓ delete requires a confirmation page first                            0.01s  
   ✓ destroy deletes event and cascades registrations                     0.01s  
   ✓ unknown event returns 404 for organizer pages                        0.01s  
-  ✓ successful registration is saved and takes a seat                    0.02s  
+  ✓ successful registration is saved and takes a seat                    0.01s  
   ✓ duplicate registration is rejected                                   0.02s  
   ✓ service rejects duplicate even without form validation               0.01s  
   ✓ full event is rejected                                               0.02s  
@@ -38,10 +46,10 @@
   ✓ seeder creates 12 events without exceeding capacity                  0.03s  
 
    PASS  Tests\Feature\EventPageTest
-  ✓ event list returns 200                                               0.02s  
-  ✓ known event detail returns 200                                       0.01s  
-  ✓ unknown event detail returns 404                                     0.02s  
-  ✓ draft event detail returns 404                                       0.02s  
+  ✓ event list returns 200                                               0.04s  
+  ✓ known event detail returns 200                                       0.02s  
+  ✓ unknown event detail returns 404                                     0.01s  
+  ✓ draft event detail returns 404                                       0.01s  
   ✓ non numeric event id returns 404                                     0.01s  
   ✓ invalid registration redirects back with errors                      0.01s  
   ✓ invalid registration never reaches confirmation                      0.02s  
@@ -49,6 +57,6 @@
   ✓ confirmation page without valid submit redirects home                0.01s  
   ✓ user input is escaped in output                                      0.02s  
 
-  Tests:    42 passed (207 assertions)
-  Duration: 1.18s
+  Tests:    48 passed (233 assertions)
+  Duration: 1.09s
 
