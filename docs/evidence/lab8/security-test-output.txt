@@ -1,0 +1,30 @@
+$ php artisan test --filter=SecurityTest
+
+   PASS  Tests\Feature\SecurityTest
+  ✓ post without csrf token is rejected with 419                         0.32s  
+  ✓ api write without csrf token is rejected with 419 json               0.02s  
+  ✓ post with valid csrf token still works                               0.03s  
+  ✓ script in event title is escaped in blade                            0.02s  
+  ✓ source has no v html and no unescaped blade output                   0.03s  
+  ✓ server controlled fields cannot be mass assigned                     0.03s  
+  ✓ form request rejects wrong types lengths and ranges                  0.03s  
+  ✓ sql characters in search are treated as text                         0.03s  
+  ✓ login is locked after five failed attempts even with the right pass… 1.05s  
+  ✓ login route has a per ip limit                                       4.12s  
+  ✓ api has a rate limit with the same error shape                       0.25s  
+  ✓ old session cookie is useless after logout                           0.04s  
+  ✓ session cookie is http only same site and secure when configured     0.01s  
+  ✓ session cookie defaults to secure in production                      0.01s  
+  ✓ student cannot read or cancel another students registration by chan… 0.03s  
+  ✓ organizer cannot change another organizers event by changing the id  0.03s  
+  ✓ database unique key blocks a duplicate even without the service      0.02s  
+  ✓ with debug off errors show no trace on pages or api                  0.03s  
+  ✓ error pages have no inline styles blocked by the csp                 0.01s  
+  ✓ security headers are sent                                            0.02s  
+  ✓ gitignore keeps env databases dumps logs and dependencies out        0.01s  
+  ✓ env example has placeholders only                                    0.01s  
+  ✓ deployment checklist turns debug off                                 0.01s  
+
+  Tests:    23 passed (304 assertions)
+  Duration: 6.23s
+

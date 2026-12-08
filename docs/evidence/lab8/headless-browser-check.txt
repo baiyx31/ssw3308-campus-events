@@ -1,0 +1,19 @@
+PASS | Security headers on pages (nosniff, DENY, Referrer-Policy, CSP)
+PASS | Session cookie is HttpOnly and SameSite=Lax (Secure only in production/HTTPS) | httpOnly=true sameSite=Lax secure=false
+PASS | 6th failed login for one email is locked (throttling) | Too many login attempts. Please try again in 57 seconds.
+PASS | Other account from the same browser can still log in
+PASS | Explorer still works with the Content-Security-Policy (register as student)
+PASS | API DELETE without the CSRF token -> 419 JSON | {"message":"Your session expired. Reload the page and try again.","status":419,"code":"csrf_token_mismatch","correlation_id":"c6a3c118-423b-45cb-acec-638a4030d92e"}
+PASS | ID tampering: another student's registration 1 GET/DELETE -> 403 | 403,403
+PASS | Organizer creates event; organizer_id / remaining_capacity in the body are ignored | remaining=10
+PASS | Blade page shows the <img onerror> title as text, script not run | <img src=x onerror="window.__xss=1"> XSS test
+PASS | Vue explorer shows the same title as text, script not run
+PASS | No CSP violations, Vue warnings or unexpected console errors | 3 deliberate 4xx lines only
+PASS | Home: About h2, UPM link and jump link
+PASS | Home: UPM emblem loads with alt text
+PASS | Home: Featured Events h2 and schedule table
+PASS | Home: Lab 2b event text and venue
+PASS | Home: 360px no horizontal page scrolling | overflow 0px
+PASS | Home: no console errors
+
+RESULT 17/17 passed

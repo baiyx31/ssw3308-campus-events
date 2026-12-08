@@ -1,0 +1,222 @@
+$ DB_CONNECTION=mysql DB_DATABASE=campus_events_test php artisan test   (MariaDB 10.4.32-MariaDB)
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\Api\AccessMatrixTest
+  ✓ access matrix with data set "list events as guest"                  15.91s  
+  ✓ access matrix with data set "list events as student a"               0.26s  
+  ✓ access matrix with data set "list events as student b"               0.06s  
+  ✓ access matrix with data set "list events as owner"                   0.08s  
+  ✓ access matrix with data set "list events as other organizer"         0.07s  
+  ✓ access matrix with data set "event detail as guest"                  0.06s  
+  ✓ access matrix with data set "event detail as student a"              0.06s  
+  ✓ access matrix with data set "event detail as student b"              0.07s  
+  ✓ access matrix with data set "event detail as owner"                  0.06s  
+  ✓ access matrix with data set "event detail as other organizer"        0.06s  
+  ✓ access matrix with data set "draft detail as guest"                  0.06s  
+  ✓ access matrix with data set "draft detail as student a"              0.05s  
+  ✓ access matrix with data set "draft detail as student b"              0.07s  
+  ✓ access matrix with data set "draft detail as owner"                  0.06s  
+  ✓ access matrix with data set "draft detail as other organizer"        0.07s  
+  ✓ access matrix with data set "create event as guest"                  0.06s  
+  ✓ access matrix with data set "create event as student a"              0.06s  
+  ✓ access matrix with data set "create event as student b"              0.05s  
+  ✓ access matrix with data set "create event as owner"                  0.06s  
+  ✓ access matrix with data set "create event as other organizer"        0.06s  
+  ✓ access matrix with data set "update event as guest"                  0.05s  
+  ✓ access matrix with data set "update event as student a"              0.10s  
+  ✓ access matrix with data set "update event as student b"              0.06s  
+  ✓ access matrix with data set "update event as owner"                  0.07s  
+  ✓ access matrix with data set "update event as other organizer"        0.08s  
+  ✓ access matrix with data set "delete event as guest"                  0.06s  
+  ✓ access matrix with data set "delete event as student a"              0.06s  
+  ✓ access matrix with data set "delete event as student b"              0.06s  
+  ✓ access matrix with data set "delete event as owner"                  0.06s  
+  ✓ access matrix with data set "delete event as other organizer"        0.07s  
+  ✓ access matrix with data set "attendee list as guest"                 0.05s  
+  ✓ access matrix with data set "attendee list as student a"             0.06s  
+  ✓ access matrix with data set "attendee list as student b"             0.06s  
+  ✓ access matrix with data set "attendee list as owner"                 0.06s  
+  ✓ access matrix with data set "attendee list as other organizer"       0.06s  
+  ✓ access matrix with data set "register as guest"                      0.09s  
+  ✓ access matrix with data set "register as student a"                  0.11s  
+  ✓ access matrix with data set "register as student b"                  0.16s  
+  ✓ access matrix with data set "register as owner"                      0.15s  
+  ✓ access matrix with data set "register as other organizer"            0.09s  
+  ✓ access matrix with data set "register for draft as guest"            0.07s  
+  ✓ access matrix with data set "register for draft as student a"        0.08s  
+  ✓ access matrix with data set "register for draft as student b"        0.06s  
+  ✓ access matrix with data set "register for draft as owner"            0.06s  
+  ✓ access matrix with data set "register for draft as other organizer"  0.06s  
+  ✓ access matrix with data set "my registrations as guest"              0.07s  
+  ✓ access matrix with data set "my registrations as student a"          0.07s  
+  ✓ access matrix with data set "my registrations as student b"          0.09s  
+  ✓ access matrix with data set "my registrations as owner"              0.10s  
+  ✓ access matrix with data set "my registrations as other organizer"    0.08s  
+  ✓ access matrix with data set "view a's registration as guest"         0.08s  
+  ✓ access matrix with data set "view a's registration as student a"     0.08s  
+  ✓ access matrix with data set "view a's registration as student b"     0.08s  
+  ✓ access matrix with data set "view a's registration as owner"         0.06s  
+  ✓ access matrix with data set "view a's registration as other organiz… 0.06s  
+  ✓ access matrix with data set "cancel a's registration as guest"       0.07s  
+  ✓ access matrix with data set "cancel a's registration as student a"   0.06s  
+  ✓ access matrix with data set "cancel a's registration as student b"   0.09s  
+  ✓ access matrix with data set "cancel a's registration as owner"       0.09s  
+  ✓ access matrix with data set "cancel a's registration as other organ… 0.09s  
+  ✓ access matrix with data set "who am i as guest"                      0.08s  
+  ✓ access matrix with data set "who am i as student a"                  0.08s  
+  ✓ access matrix with data set "who am i as student b"                  0.07s  
+  ✓ access matrix with data set "who am i as owner"                      0.06s  
+  ✓ access matrix with data set "who am i as other organizer"            0.07s  
+  ✓ access matrix with data set "web: organizer list as guest"           0.07s  
+  ✓ access matrix with data set "web: organizer list as student a"       0.07s  
+  ✓ access matrix with data set "web: organizer list as student b"       0.06s  
+  ✓ access matrix with data set "web: organizer list as owner"           0.14s  
+  ✓ access matrix with data set "web: organizer list as other organizer… 0.06s  
+  ✓ access matrix with data set "web: edit form as guest"                0.06s  
+  ✓ access matrix with data set "web: edit form as student a"            0.06s  
+  ✓ access matrix with data set "web: edit form as student b"            0.07s  
+  ✓ access matrix with data set "web: edit form as owner"                0.09s  
+  ✓ access matrix with data set "web: edit form as other organizer"      0.08s  
+  ✓ access matrix with data set "web: update as guest"                   0.27s  
+  ✓ access matrix with data set "web: update as student a"               0.08s  
+  ✓ access matrix with data set "web: update as student b"               0.09s  
+  ✓ access matrix with data set "web: update as owner"                   0.07s  
+  ✓ access matrix with data set "web: update as other organizer"         0.06s  
+  ✓ access matrix with data set "web: delete as guest"                   0.07s  
+  ✓ access matrix with data set "web: delete as student a"               0.07s  
+  ✓ access matrix with data set "web: delete as student b"               0.10s  
+  ✓ access matrix with data set "web: delete as owner"                   0.07s  
+  ✓ access matrix with data set "web: delete as other organizer"         0.12s  
+  ✓ access matrix with data set "web: register as guest"                 0.07s  
+  ✓ access matrix with data set "web: register as student a"             0.10s  
+  ✓ access matrix with data set "web: register as student b"             0.07s  
+  ✓ access matrix with data set "web: register as owner"                 0.07s  
+  ✓ access matrix with data set "web: register as other organizer"       0.06s  
+  ✓ access matrix with data set "web: my registrations as guest"         0.06s  
+  ✓ access matrix with data set "web: my registrations as student a"     0.05s  
+  ✓ access matrix with data set "web: my registrations as student b"     0.05s  
+  ✓ access matrix with data set "web: my registrations as owner"         0.05s  
+  ✓ access matrix with data set "web: my registrations as other organiz… 0.06s  
+  ✓ student b cannot see student a in my registrations                   0.08s  
+  ✓ denied actions change nothing                                        0.08s  
+  ✓ organizer dashboard lists only own events                            0.07s  
+
+   PASS  Tests\Feature\Api\ErrorFormatAndLoggingTest
+  ✓ every error status has the same json shape                           0.12s  
+  ✓ server errors hide the exception even when debug is on               0.02s  
+  ✓ correlation id is reused when safe and replaced when not             0.03s  
+  ✓ logs have operation user and resource ids but no secrets or bodies   0.06s  
+
+   PASS  Tests\Feature\Api\EventApiTest
+  ✓ list uses the resource shape with pagination meta and iso dates      0.08s  
+  ✓ filters by search category and availability                          0.16s  
+  ✓ sort allowlist works and page links keep the query                   0.10s  
+  ✓ unsupported sort filter and parameters are rejected with 422         0.03s  
+  ✓ detail returns published event and 404 for draft unknown or non num… 0.07s  
+
+   PASS  Tests\Feature\Api\RegistrationApiTest
+  ✓ student registers themself and gets 201 with new capacity            0.08s  
+  ✓ validation errors use field keys and the standard shape              0.05s  
+  ✓ full and duplicate registrations return 409 and keep seats correct   0.15s  
+  ✓ online needs are dropped by the service not the controller           0.06s  
+  ✓ cancelling gives the seat back                                       0.07s  
+  ✓ database unique key blocks the same account twice                    0.06s  
+
+   PASS  Tests\Feature\AuthTest
+  ✓ login works and regenerates the session id                           0.07s  
+  ✓ organizer lands on their events                                      0.06s  
+  ✓ wrong password and unknown email get the same message                0.47s  
+  ✓ logout invalidates the session and changes the csrf token            0.07s  
+  ✓ logged in users are sent away from the login page                    0.06s  
+  ✓ role cannot be set by mass assignment                                0.02s  
+
+   PASS  Tests\Feature\ClientScriptingTest
+  ✓ availability endpoint returns remaining seats as json                0.21s  
+  ✓ full event reports zero remaining                                    0.10s  
+  ✓ unknown event returns 404 json                                       0.02s  
+  ✓ closed event returns 422 with message                                0.12s  
+  ✓ failure simulation is disabled outside local                         0.07s  
+  ✓ failure simulation works in local for manual tests                   0.07s  
+  ✓ server side filter works without javascript                          0.22s  
+  ✓ invalid filter values are ignored                                    0.15s  
+  ✓ pages have no inline event handlers and load the module              0.37s  
+  ✓ javascript sources avoid inline handlers globals and inner html      0.01s  
+  ✓ registration form keeps native constraints and enhancement hooks     0.13s  
+  ✓ in person needs are saved and online needs are dropped               0.14s  
+  ✓ needs longer than 300 characters are rejected with error summary     0.07s  
+  ✓ event text is escaped not inserted as html                           0.05s  
+
+   PASS  Tests\Feature\EarlierLabContentTest
+  ✓ home keeps lab1 about section and links                              0.06s  
+  ✓ home keeps lab1 emblem image with alt text                           0.05s  
+  ✓ home keeps lab2 responsive schedule table                            0.06s  
+  ✓ schedule lists the same published events as the cards                0.07s  
+  ✓ navbar keeps lab2 section links                                      0.08s  
+  ✓ seeded classic events keep the lab2 descriptions and venues          0.12s  
+
+   PASS  Tests\Feature\EventCrudTest
+  ✓ index is paginated and keeps filters                                 0.16s  
+  ✓ show displays event and registrations                                0.10s  
+  ✓ store creates event with full free seats                             0.05s  
+  ✓ store rejects invalid input and repopulates form                     0.07s  
+  ✓ update changes event and recalculates free seats                     0.11s  
+  ✓ update rejects capacity below registrations                          0.10s  
+  ✓ delete requires a confirmation page first                            0.09s  
+  ✓ destroy deletes event and cascades registrations                     0.08s  
+  ✓ unknown event returns 404 for organizer pages                        0.07s  
+  ✓ successful registration is saved and takes a seat                    0.14s  
+  ✓ duplicate registration is rejected                                   0.07s  
+  ✓ service rejects duplicate even without form validation               0.15s  
+  ✓ full event is rejected                                               0.09s  
+  ✓ draft or cancelled event cannot be registered                        0.06s  
+  ✓ transaction rolls back when second operation fails                   0.07s  
+  ✓ database unique key blocks duplicate rows                            0.06s  
+  ✓ seeder creates 12 events without exceeding capacity                  0.14s  
+
+   PASS  Tests\Feature\EventPageTest
+  ✓ event list returns 200                                               0.08s  
+  ✓ known event detail returns 200                                       0.14s  
+  ✓ unknown event detail returns 404                                     0.06s  
+  ✓ draft event detail returns 404                                       0.05s  
+  ✓ non numeric event id returns 404                                     0.06s  
+  ✓ invalid registration redirects back with errors                      0.06s  
+  ✓ invalid registration never reaches confirmation                      0.06s  
+  ✓ valid registration shows confirmation                                0.08s  
+  ✓ confirmation page without valid submit redirects home                0.07s  
+  ✓ user input is escaped in output                                      0.07s  
+
+   PASS  Tests\Feature\ExplorerTest
+  ✓ explorer page has one mount element with configuration only          0.02s  
+  ✓ explorer config tells vue who is logged in without email             0.06s  
+  ✓ old lab6 endpoints are gone and vue uses api v1                      0.02s  
+
+   PASS  Tests\Feature\SecurityTest
+  ✓ post without csrf token is rejected with 419                         0.11s  
+  ✓ api write without csrf token is rejected with 419 json               0.06s  
+  ✓ post with valid csrf token still works                               0.06s  
+  ✓ script in event title is escaped in blade                            0.05s  
+  ✓ source has no v html and no unescaped blade output                   0.01s  
+  ✓ server controlled fields cannot be mass assigned                     0.07s  
+  ✓ form request rejects wrong types lengths and ranges                  0.08s  
+  ✓ sql characters in search are treated as text                         0.07s  
+  ✓ login is locked after five failed attempts even with the right pass… 1.08s  
+  ✓ login route has a per ip limit                                       4.14s  
+  ✓ api has a rate limit with the same error shape                       0.30s  
+  ✓ old session cookie is useless after logout                           0.07s  
+  ✓ session cookie is http only same site and secure when configured     0.02s  
+  ✓ session cookie defaults to secure in production                      0.01s  
+  ✓ student cannot read or cancel another students registration by chan… 0.06s  
+  ✓ organizer cannot change another organizers event by changing the id  0.06s  
+  ✓ database unique key blocks a duplicate even without the service      0.06s  
+  ✓ with debug off errors show no trace on pages or api                  0.02s  
+  ✓ error pages have no inline styles blocked by the csp                 0.05s  
+  ✓ security headers are sent                                            0.02s  
+  ✓ gitignore keeps env databases dumps logs and dependencies out        0.01s  
+  ✓ env example has placeholders only                                    0.01s  
+  ✓ deployment checklist turns debug off                                 0.01s  
+
+  Tests:    193 passed (1062 assertions)
+  Duration: 36.45s
+

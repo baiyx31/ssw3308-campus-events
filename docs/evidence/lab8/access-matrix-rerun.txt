@@ -1,0 +1,105 @@
+$ php artisan test --filter=AccessMatrixTest   (Lab 7 matrix re-run on lab8)
+
+   PASS  Tests\Feature\Api\AccessMatrixTest
+  ✓ access matrix with data set "list events as guest"                   0.80s  
+  ✓ access matrix with data set "list events as student a"               0.03s  
+  ✓ access matrix with data set "list events as student b"               0.03s  
+  ✓ access matrix with data set "list events as owner"                   0.02s  
+  ✓ access matrix with data set "list events as other organizer"         0.02s  
+  ✓ access matrix with data set "event detail as guest"                  0.03s  
+  ✓ access matrix with data set "event detail as student a"              0.02s  
+  ✓ access matrix with data set "event detail as student b"              0.02s  
+  ✓ access matrix with data set "event detail as owner"                  0.03s  
+  ✓ access matrix with data set "event detail as other organizer"        0.02s  
+  ✓ access matrix with data set "draft detail as guest"                  0.03s  
+  ✓ access matrix with data set "draft detail as student a"              0.02s  
+  ✓ access matrix with data set "draft detail as student b"              0.02s  
+  ✓ access matrix with data set "draft detail as owner"                  0.02s  
+  ✓ access matrix with data set "draft detail as other organizer"        0.02s  
+  ✓ access matrix with data set "create event as guest"                  0.02s  
+  ✓ access matrix with data set "create event as student a"              0.02s  
+  ✓ access matrix with data set "create event as student b"              0.03s  
+  ✓ access matrix with data set "create event as owner"                  0.03s  
+  ✓ access matrix with data set "create event as other organizer"        0.02s  
+  ✓ access matrix with data set "update event as guest"                  0.02s  
+  ✓ access matrix with data set "update event as student a"              0.02s  
+  ✓ access matrix with data set "update event as student b"              0.03s  
+  ✓ access matrix with data set "update event as owner"                  0.02s  
+  ✓ access matrix with data set "update event as other organizer"        0.02s  
+  ✓ access matrix with data set "delete event as guest"                  0.02s  
+  ✓ access matrix with data set "delete event as student a"              0.02s  
+  ✓ access matrix with data set "delete event as student b"              0.02s  
+  ✓ access matrix with data set "delete event as owner"                  0.02s  
+  ✓ access matrix with data set "delete event as other organizer"        0.02s  
+  ✓ access matrix with data set "attendee list as guest"                 0.02s  
+  ✓ access matrix with data set "attendee list as student a"             0.02s  
+  ✓ access matrix with data set "attendee list as student b"             0.03s  
+  ✓ access matrix with data set "attendee list as owner"                 0.02s  
+  ✓ access matrix with data set "attendee list as other organizer"       0.02s  
+  ✓ access matrix with data set "register as guest"                      0.02s  
+  ✓ access matrix with data set "register as student a"                  0.02s  
+  ✓ access matrix with data set "register as student b"                  0.02s  
+  ✓ access matrix with data set "register as owner"                      0.02s  
+  ✓ access matrix with data set "register as other organizer"            0.02s  
+  ✓ access matrix with data set "register for draft as guest"            0.02s  
+  ✓ access matrix with data set "register for draft as student a"        0.02s  
+  ✓ access matrix with data set "register for draft as student b"        0.02s  
+  ✓ access matrix with data set "register for draft as owner"            0.02s  
+  ✓ access matrix with data set "register for draft as other organizer"  0.02s  
+  ✓ access matrix with data set "my registrations as guest"              0.02s  
+  ✓ access matrix with data set "my registrations as student a"          0.02s  
+  ✓ access matrix with data set "my registrations as student b"          0.02s  
+  ✓ access matrix with data set "my registrations as owner"              0.02s  
+  ✓ access matrix with data set "my registrations as other organizer"    0.02s  
+  ✓ access matrix with data set "view a's registration as guest"         0.02s  
+  ✓ access matrix with data set "view a's registration as student a"     0.02s  
+  ✓ access matrix with data set "view a's registration as student b"     0.02s  
+  ✓ access matrix with data set "view a's registration as owner"         0.02s  
+  ✓ access matrix with data set "view a's registration as other organiz… 0.02s  
+  ✓ access matrix with data set "cancel a's registration as guest"       0.03s  
+  ✓ access matrix with data set "cancel a's registration as student a"   0.02s  
+  ✓ access matrix with data set "cancel a's registration as student b"   0.02s  
+  ✓ access matrix with data set "cancel a's registration as owner"       0.02s  
+  ✓ access matrix with data set "cancel a's registration as other organ… 0.02s  
+  ✓ access matrix with data set "who am i as guest"                      0.02s  
+  ✓ access matrix with data set "who am i as student a"                  0.02s  
+  ✓ access matrix with data set "who am i as student b"                  0.02s  
+  ✓ access matrix with data set "who am i as owner"                      0.02s  
+  ✓ access matrix with data set "who am i as other organizer"            0.02s  
+  ✓ access matrix with data set "web: organizer list as guest"           0.03s  
+  ✓ access matrix with data set "web: organizer list as student a"       0.03s  
+  ✓ access matrix with data set "web: organizer list as student b"       0.02s  
+  ✓ access matrix with data set "web: organizer list as owner"           0.02s  
+  ✓ access matrix with data set "web: organizer list as other organizer… 0.03s  
+  ✓ access matrix with data set "web: edit form as guest"                0.02s  
+  ✓ access matrix with data set "web: edit form as student a"            0.02s  
+  ✓ access matrix with data set "web: edit form as student b"            0.02s  
+  ✓ access matrix with data set "web: edit form as owner"                0.02s  
+  ✓ access matrix with data set "web: edit form as other organizer"      0.03s  
+  ✓ access matrix with data set "web: update as guest"                   0.02s  
+  ✓ access matrix with data set "web: update as student a"               0.02s  
+  ✓ access matrix with data set "web: update as student b"               0.03s  
+  ✓ access matrix with data set "web: update as owner"                   0.02s  
+  ✓ access matrix with data set "web: update as other organizer"         0.02s  
+  ✓ access matrix with data set "web: delete as guest"                   0.02s  
+  ✓ access matrix with data set "web: delete as student a"               0.02s  
+  ✓ access matrix with data set "web: delete as student b"               0.02s  
+  ✓ access matrix with data set "web: delete as owner"                   0.02s  
+  ✓ access matrix with data set "web: delete as other organizer"         0.02s  
+  ✓ access matrix with data set "web: register as guest"                 0.02s  
+  ✓ access matrix with data set "web: register as student a"             0.03s  
+  ✓ access matrix with data set "web: register as student b"             0.02s  
+  ✓ access matrix with data set "web: register as owner"                 0.02s  
+  ✓ access matrix with data set "web: register as other organizer"       0.02s  
+  ✓ access matrix with data set "web: my registrations as guest"         0.02s  
+  ✓ access matrix with data set "web: my registrations as student a"     0.02s  
+  ✓ access matrix with data set "web: my registrations as student b"     0.02s  
+  ✓ access matrix with data set "web: my registrations as owner"         0.02s  
+  ✓ access matrix with data set "web: my registrations as other organiz… 0.02s  
+  ✓ student b cannot see student a in my registrations                   0.02s  
+  ✓ denied actions change nothing                                        0.03s  
+  ✓ organizer dashboard lists only own events                            0.03s  
+
+  Tests:    98 passed (275 assertions)
+  Duration: 3.52s
+

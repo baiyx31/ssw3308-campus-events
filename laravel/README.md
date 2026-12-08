@@ -1,30 +1,41 @@
-# Campus Events Portal — SSW3308 Lab 7
+# Campus Events Portal — SSW3308 Lab 8
 
 ## What I did
 
-In this lab I split the Laravel code into layers, added a JSON API under
-`/api/v1`, and added login with two roles: student and organizer.
+In this lab I did a security review of the whole portal (Blade pages, the Vue
+explorer, the `/api/v1` API and the database) and fixed what I found.
 
-- Students can register only themselves and see only their own registrations.
-- Organizers can change only their own events.
-- Every API error has the same JSON shape and a `correlation_id`.
-- The Vue explorer from Lab 6 now uses `/api/v1`.
+- My threat model and what I checked: [`SECURITY-REVIEW.md`](SECURITY-REVIEW.md)
+- Security tests: `tests/Feature/SecurityTest.php`
+- What to do before putting it on a real server: [`deployment-checklist.md`](deployment-checklist.md)
 
-The only old thing I changed on purpose: you now need to log in as a student
-to register. Everything else from Labs 3 to 6 still works, and the home page
-still has About, Featured Events and the Event Schedule table.
+Everything from Labs 3 to 7 still works. The home page still has About,
+Featured Events and the Event Schedule table.
+
+## What I changed
+
+- Login is locked for 60 seconds after 5 wrong passwords for the same email.
+- The API allows 120 requests per minute, then it answers 429.
+- Every page sends security headers: `X-Content-Type-Options`, `X-Frame-Options`,
+  `Referrer-Policy`, `Permissions-Policy` and a Content-Security-Policy.
+- I made my own error pages, because Laravel's own ones were blocked by the CSP.
+- The session cookie is Secure in production.
+- Trusted proxies and hosts are read from `.env`.
+- `.env.example` has empty placeholders for all the new settings.
 
 ## What I used
 
 - PHP 8.2.12 and MariaDB 10.4.32 (XAMPP)
-- Composer 2.11.3, Laravel 12, Laravel Sanctum (for the session login of the API)
+- Composer 2.11.3, Laravel 12, Laravel Sanctum
 - Node.js and npm, Vue 3, Vite 7
 - Bootstrap 5.3.8 from the CDN
+
+No new package in this lab.
 
 ## How to run
 
 ```
-git checkout lab7
+git checkout lab8
 cd laravel
 composer install
 npm install
@@ -40,65 +51,35 @@ npm run build
 php artisan serve
 ```
 
-Use http://127.0.0.1:8000 (not localhost), otherwise the login does not work for the API.
+Use http://127.0.0.1:8000. Use `npm run build`, not `npm run dev`,
+otherwise the Content-Security-Policy is not sent.
 
 ## Demo accounts
 
-These are fake accounts for my own computer only. The password for all of them
-is `Demo-Pass-2026`. The seeder will not run if `APP_ENV=production`.
+Fake accounts for my own computer only. The password for all of them is
+`Demo-Pass-2026`. The seeder will not run if `APP_ENV=production`.
 
 | Account | Role |
 | --- | --- |
-| `olivia.organizer@example.test` | organizer (owns Tech Hackathon 2026, Campus Music Festival, Sports Day) |
-| `omar.organizer@example.test` | organizer (owns Mini Coding Clinic and some others) |
+| `olivia.organizer@example.test` | organizer |
+| `omar.organizer@example.test` | organizer |
 | `sara.student@example.test` | student |
 | `sam.student@example.test` | student |
 
-## Layers
+## Tests
 
 ```
-route (+ login check and policy)
-  → Form Request (checks the input)
-  → Controller (only reads the request and sends the answer)
-  → Service (all the rules: seats, duplicates, transactions)
-  → Model and database
-  ← API Resource (JSON) or Blade page
+php artisan test
+npm run test:js
 ```
 
-- Services: `app/Services/RegistrationService.php`, `EventService.php`
-- Policies: `app/Policies/EventPolicy.php`, `RegistrationPolicy.php`
-- JSON shape: `app/Http/Resources/`
-- API controllers: `app/Http/Controllers/Api/V1/`
-- Routes: `routes/api.php`
-- Login: `app/Http/Controllers/Auth/AuthenticatedSessionController.php`
+193 PHP tests pass (23 of them are the new security tests), and the
+JavaScript and Vue tests pass.
 
-## API
+`composer audit` and `npm audit` results are in `docs/evidence/lab8/`
+and section 7 of `SECURITY-REVIEW.md`.
 
-| Request | Who can use it |
-| --- | --- |
-| `GET /api/v1/events`, `GET /api/v1/events/{id}` | anyone |
-| `POST`, `PATCH`, `DELETE /api/v1/events/...` | the organizer who owns the event |
-| `GET /api/v1/events/{id}/registrations` | the organizer who owns the event |
-| `POST /api/v1/events/{id}/registrations` | a logged-in student |
-| `GET /api/v1/me`, `/me/events`, `/me/registrations` | the logged-in user |
-| `GET`, `DELETE /api/v1/registrations/{id}` | the student who made it (the event owner can also view it) |
-
-The list can use `filter[q]`, `filter[category]`, `filter[availability]`, `sort`,
-`page` and `per_page`. Anything else, like `sort=password`, gives 422.
-Dates are in ISO 8601.
-
-An error looks like this:
-
-```json
-{ "message": "You are not allowed to do this.", "status": 403, "code": "forbidden", "correlation_id": "..." }
-```
-
-The log only has the operation, user id, resource id and correlation id.
-No passwords, emails or tokens.
-
-## Access matrix
-
-Checked by `tests/Feature/Api/AccessMatrixTest.php`. Student A already registered for the owner's event.
+## Access matrix (same as Lab 7, tested again)
 
 | Action | Guest | Student A | Student B | Owner organizer | Other organizer |
 | --- | --- | --- | --- | --- | --- |
@@ -122,18 +103,9 @@ Checked by `tests/Feature/Api/AccessMatrixTest.php`. Student A already registere
 | Web `POST /registrations` | → login | 302 | 302 | 403 | 403 |
 | Web `GET /my/registrations` | → login | 200 | 200 | 403 | 403 |
 
-## Tests
-
-```
-php artisan test
-npm run test:js
-```
-
-170 PHP tests pass, and 7 JavaScript tests and 14 Vue tests pass.
-
 ## Problems I had
 
-- A logged-in student could still send someone else's email in the form.
-  Now the name and email always come from the account.
-- Every "event is full" answer was written to the log as an error. It is a
-  normal answer, so I stopped logging it as an error.
+- Lab 7 had no limit on wrong passwords. I added login throttling.
+- After I added the CSP, Laravel's error pages broke because they use inline
+  styles. I made my own error pages.
+- Normal 409 answers were written to the log with a stack trace. I stopped that.

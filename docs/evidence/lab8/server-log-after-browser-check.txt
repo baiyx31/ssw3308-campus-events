@@ -1,0 +1,13 @@
+[2026-12-08 14:18:05] local.NOTICE: auth.login_failed {"correlation_id":"d931ecfe-0005-4b50-8160-a5d42008829b"} 
+[2026-12-08 14:18:06] local.NOTICE: auth.login_failed {"correlation_id":"78e6ee1a-7700-4bdc-8f86-2d0afad03fbc"} 
+[2026-12-08 14:18:06] local.NOTICE: auth.login_failed {"correlation_id":"7a1d2db1-59d2-4e6c-a51f-c86b0e3764d9"} 
+[2026-12-08 14:18:07] local.NOTICE: auth.login_failed {"correlation_id":"f7ff5216-1878-449f-94af-47e2e0b6cf57"} 
+[2026-12-08 14:18:08] local.NOTICE: auth.login_failed {"correlation_id":"dd6b6443-3a36-4423-8ee5-103b3b1af021"} 
+[2026-12-08 14:18:08] local.WARNING: auth.login_locked {"correlation_id":"161a9202-034e-4045-9d8d-fefe02def56d"} 
+[2026-12-08 14:18:09] local.INFO: auth.login {"correlation_id":"52da9f44-fb2f-4989-b2fb-aaa612baee56","user_id":4} 
+[2026-12-08 14:18:11] local.INFO: registration.created {"correlation_id":"32fdc455-c546-42f5-9777-7584997b31b2","user_id":4,"event_id":1,"registration_id":20} 
+[2026-12-08 14:18:11] local.WARNING: api.forbidden {"correlation_id":"77c187ed-89de-4ee7-9bc0-8fb1430a297d","operation":"api.v1.registrations.show","user_id":4,"resource_ids":{"registration":1}} 
+[2026-12-08 14:18:12] local.WARNING: api.forbidden {"correlation_id":"8090eecd-69c1-44b1-b04e-6c42ba3c7a8b","operation":"api.v1.registrations.destroy","user_id":4,"resource_ids":{"registration":1}} 
+[2026-12-08 14:18:12] local.INFO: auth.logout {"correlation_id":"e0dae868-0f63-401f-9912-a8eec6ab4875","user_id":4} 
+[2026-12-08 14:18:13] local.INFO: auth.login {"correlation_id":"6a19a59c-0328-4c60-9b7a-44eb3aa30eaa","user_id":1} 
+[2026-12-08 14:18:14] local.INFO: event.created {"correlation_id":"1ea687d5-428d-4c1e-9cea-cce07a2924d2","user_id":1,"event_id":13} 

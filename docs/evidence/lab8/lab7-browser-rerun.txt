@@ -1,0 +1,25 @@
+PASS | Guest: explorer loads from /api/v1 and shows a login link instead of the form
+PASS | Guest: GET /api/v1/me -> 401 JSON with code and correlation_id | {"message":"Please log in first.","status":401,"code":"unauthenticated","correlation_id":"fce283ec-12c2-4b63-a1b4-5fcfd726e623"}
+PASS | Unsupported sort -> 422 | Unsupported sort field. Allowed: starts_at, -starts_at, title, -title, remaining, -remaining.
+PASS | Login error text is the same for wrong password and unknown email | These credentials do not match our records.
+PASS | Student login works and the session cookie value changes
+PASS | Blade form shows "Registering as" with no name/email inputs
+PASS | Empty submit -> server 422 for terms, summary focused
+PASS | Student registers through POST /api/v1/events/{id}/registrations, seats drop without reload | Tech Hackathon 2026: 38 seats left. -> 37 seats left.
+PASS | Same event again -> 409 "already registered" shown
+PASS | /my/registrations lists the new registration
+PASS | Student: another person's registration GET/DELETE -> 403, create event -> 403 | 403,403,403
+PASS | After logout /api/v1/me -> 401
+PASS | Organizer lands on own events only
+PASS | Organizer opening another organizer's edit page -> 403 | event 4
+PASS | Organizer PATCH on another organizer's event via API -> 403 JSON | {"message":"You are not allowed to do this.","status":403,"code":"forbidden","correlation_id":"c683d9d7-f7da-4d9a-a11e-8ddffd482d97"}
+PASS | Organizer in explorer sees "cannot register" note, no form
+PASS | No Vue warnings / unexpected console errors | 10 deliberate 4xx lines only
+PASS | Home: About h2, UPM link and jump link
+PASS | Home: UPM emblem loads with alt text
+PASS | Home: Featured Events h2 and schedule table
+PASS | Home: Lab 2b event text and venue
+PASS | Home: 360px no horizontal page scrolling | overflow 0px
+PASS | Home: no console errors
+
+RESULT 23/23 passed

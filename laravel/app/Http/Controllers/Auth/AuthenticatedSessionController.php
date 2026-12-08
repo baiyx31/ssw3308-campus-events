@@ -3,17 +3,18 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /**
  * Session login/logout (Lab 7 Task 3). Same pattern as the Laravel
  * authentication docs: Auth::attempt, then regenerate the session; on
  * logout invalidate the session and make a new CSRF token.
+ * Lab 8: validation and throttling moved into LoginRequest.
  */
 class AuthenticatedSessionController extends Controller
 {
@@ -22,21 +23,9 @@ class AuthenticatedSessionController extends Controller
         return view('auth.login');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(LoginRequest $request): RedirectResponse
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'string', 'email', 'max:255'],
-            'password' => ['required', 'string', 'max:255'],
-        ]);
-
-        if (! Auth::attempt($credentials)) {
-            Log::notice('auth.login_failed'); // no email, no password in the log
-
-            // Same text for "unknown email" and "wrong password".
-            throw ValidationException::withMessages([
-                'email' => 'These credentials do not match our records.',
-            ]);
-        }
+        $request->authenticate(); // Lab 8: validation + throttling + same error text
 
         $request->session()->regenerate(); // new session ID after login (session fixation)
 

@@ -29,7 +29,9 @@ Route::get('/explorer', ExplorerController::class)->name('explorer');
 // Lab 7: session login / logout
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
-    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])
+        ->middleware('throttle:login') // Lab 8: also a per-IP limit (AppServiceProvider)
+        ->name('login.store');
 });
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
     ->middleware('auth')

@@ -2,6 +2,7 @@
 
 use App\Exceptions\RegistrationRejected;
 use App\Http\Middleware\AssignCorrelationId;
+use App\Http\Middleware\SecurityHeaders;
 use App\Support\ApiError;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -24,6 +25,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->statefulApi();
 
         // Guests who open a protected Blade page are sent to the login page.
+        // Lab 8: security headers, rate limit for the API, trusted hosts in production.
+        // Trusted proxies come from config/trustedproxy.php (TRUSTED_PROXIES in .env).
+        $middleware->append(SecurityHeaders::class);
+        $middleware->throttleApi();
+        $middleware->trustHosts(at: fn () => config('security.trusted_hosts')
+            ?: ['^'.preg_quote((string) parse_url((string) config('app.url'), PHP_URL_HOST)).'$'], subdomains: false);
+
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('home'));
     })
