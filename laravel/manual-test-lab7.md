@@ -32,7 +32,7 @@ jsDelivr). Demo accounts are the fictional ones from `README.md`. Rows 18–21 n
 | 15 | Olivia sends PATCH to Omar's event from the console | 403 JSON `forbidden` | 403 `forbidden` |
 | 16 | Olivia in the explorer | "Organizer accounts cannot register" note, no form | As expected |
 | 17 | Console during rows 1–16 | No Vue warnings, only the deliberate 401/403/409/422 lines | 10 deliberate lines only |
-| 18 | Real keyboard: log in, use nav "Log out" button, explorer form | Visible focus on every control | To verify on my laptop |
-| 19 | Windows Narrator on the login error | Error is read out | To verify on my laptop |
-| 20 | Edge DevTools → Network: response headers of any page | `X-Correlation-ID` present | To verify on my laptop |
-| 21 | `storage/logs/laravel.log` after rows 1–16 on my laptop | Only ids and operation names, no emails or passwords | To verify on my laptop |
+| 18 | Real keyboard: log in, use nav "Log out" button, explorer form | Visible focus on every control | Pass - focus outline on every step |
+| 19 | Windows Narrator on the login error | Error is read out | Pass - Narrator read the login error |
+| 20 | Edge DevTools → Network: response headers of any page | `X-Correlation-ID` present | Pass - X-Correlation-ID is in the response headers |
+| 21 | `storage/logs/laravel.log` after rows 1–16 on my laptop | Only ids and operation names, no emails or passwords | Pass - only ids and operation names in the log |
