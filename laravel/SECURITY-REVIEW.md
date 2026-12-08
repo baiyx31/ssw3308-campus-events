@@ -110,12 +110,14 @@ and the Lab 7 browser check failed when the new CSP blocked Laravel's built-in 4
 | --- | --- | --- | --- |
 | `composer audit` (Composer 2.11.3) | 8 Dec 2026 | "No security vulnerability advisories found." (`docs/evidence/lab8/composer-audit.txt`) | none needed |
 | `npm audit` | 8 Dec 2026, first machine | Could not run: the registry answered `403 policy_denied` for the audit endpoint on that network (`docs/evidence/lab8/npm-audit.txt`) | To run on my laptop — see below |
-| `npm audit` | on my laptop | To verify on my laptop | record the output in `docs/evidence/lab8/npm-audit-laptop.txt` |
+| `npm audit` | 8 Dec 2026, my laptop | 5 moderate, 0 high, 0 critical (`docs/evidence/lab8/npm-audit-laptop.txt`) | no high finding, explained below |
 
 All npm packages are build or test tools (`vite`, `laravel-vite-plugin`, `@vitejs/plugin-vue`, `vitest`,
 `@vue/test-utils`, `happy-dom`) except `vue`, which is bundled into `public/build`. Only `vue` reaches the
 browser. If `npm audit` reports a high finding in a dev-only package, I will run `npm audit fix` (no `--force`),
 re-run `npm run test:js` and `npm run build`, and write the justification here if a fix is not available.
+
+On my laptop npm audit found 5 moderate problems and no high or critical ones. They are all in glob, minimatch, editorconfig and js-beautify, which only come in through @vue/test-utils. I only use that package for the Vitest tests, so it is not in public/build and does not run in the browser. npm audit fix --force would change @vue/test-utils to 2.4.11 and npm says this is a breaking change, so I did not run it. I will update the package later when a fixed version comes out.
 
 ## 8. Defects found during this review
 
@@ -138,4 +140,4 @@ re-run `npm run test:js` and `npm run build`, and write the justification here i
   refuses to run in production.
 - Accessibility needs are stored in plain text; a real system would need a privacy notice, retention period and
   database encryption at rest.
-- `npm audit` still has to be recorded on my laptop.
+- `npm audit` on my laptop: 5 moderate problems in test-only packages, not fixed yet (see section 7).

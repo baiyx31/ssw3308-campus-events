@@ -27,7 +27,7 @@ jsDelivr). Rows 13–18 need a person.
 | 10 | Same event in the Vue explorer | Shown as text, script not run | As expected |
 | 11 | Console during rows 1–10 | No CSP violations or Vue warnings, only deliberate 4xx lines | 3 deliberate lines only |
 | 12 | Lab 7 browser flow again on this branch | 17 / 17 | 17 / 17 (first run found the CSP blocking the 403 page; fixed) |
-| 13 | `npm audit` on my laptop | Record result in `docs/evidence/lab8/npm-audit-laptop.txt`; fix or justify every high finding | To verify on my laptop |
+| 13 | `npm audit` on my laptop | Record result in `docs/evidence/lab8/npm-audit-laptop.txt`; fix or justify every high finding | Pass: no high or critical, 5 moderate in test-only packages (see `SECURITY-REVIEW.md`) |
 | 14 | Edge DevTools → Network → `/` → Headers | Same headers as row 1 | To verify on my laptop |
 | 15 | Edge DevTools → Application → Cookies | `campus-events-portal-session` HttpOnly ✓, SameSite Lax | To verify on my laptop |
 | 16 | Row 3 by hand in Edge | Lock message after the sixth try | To verify on my laptop |
