@@ -1,0 +1,26 @@
+PASS | T1 Vue mounts on #event-explorer and renders cards from JSON | 6 cards
+PASS | T1 only one Vue app root
+PASS | T3 count text | Showing 6 of 7 events (page 1 of 2)
+PASS | T3 category filter writes URL | http://127.0.0.1:8000/explorer?category=Coding
+PASS | T3 reload keeps filter (select value + same results)
+PASS | T3 browser back restores previous (no) filter | http://127.0.0.1:8000/explorer
+PASS | T3 empty state
+PASS | T3 API failure shows error + Retry
+PASS | T3 Retry loads events
+PASS | T5 keyboard Enter selects card (aria-pressed=true)
+PASS | T2 select event reaches the panel | Register: Tech Hackathon 2026
+PASS | T4 422 summary shown and focused | Please fix 3 problems below.
+PASS | T4 422 field error mapped to email
+PASS | T4 success message + capacity updated without reload | 34 seats left. -> 33 seats left.
+PASS | T4 POST without CSRF token rejected (419) | 419
+PASS | T5 640px (≈200% zoom) no horizontal scrolling | overflow 0px
+PASS | T5 no Vue warnings / console errors | error: Failed to load resource: the server responded with a status of 500 (Internal Server Error) || error: Failed to load resource: the server responded with a status of 422 (Unprocessable Content) || error: Failed to load resource: the server responded with a status of 419 (unknown status)
+PASS | Fallback with JavaScript off links to the standard list
+PASS | Home: About h2, UPM link and jump link
+PASS | Home: UPM emblem loads with alt text
+PASS | Home: Featured Events h2 and schedule table
+PASS | Home: Lab 2b event text and venue
+PASS | Home: 360px no horizontal page scrolling | overflow 0px
+PASS | Home: no console errors
+
+RESULT 24/24 passed

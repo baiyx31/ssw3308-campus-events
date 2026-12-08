@@ -9,6 +9,7 @@
     <link href="{{ asset('css/custom.css') }}" rel="stylesheet">
     {{-- Lab 5: our JavaScript modules, bundled by Vite (type="module", deferred). --}}
     @vite('resources/js/app.js')
+    @stack('head')
 </head>
 <body>
     <a class="visually-hidden-focusable" href="#main">Skip to main content</a>
@@ -27,6 +28,7 @@
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#featured">Featured Events</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#schedule">Schedule</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#register">Register</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('explorer') }}">Explorer</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('organizer.events.index') }}">Organizer</a></li>
                     </ul>
                 </div>

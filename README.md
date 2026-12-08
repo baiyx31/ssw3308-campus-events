@@ -8,6 +8,7 @@
 | Lab 3 Laravel server programming | `lab3` | `laravel/` |
 | Lab 4 CRUD with MySQL | `lab4` | `laravel/` |
 | Lab 5 Client-side scripting | `lab5` | `laravel/` |
+| Lab 6 Vue web client framework | `lab6` | `laravel/` |
 
 From Lab 3 onward the portal is one Laravel project in `laravel/`.
 See `laravel/README.md` for setup, run and test commands.

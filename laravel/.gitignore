@@ -29,3 +29,8 @@ Thumbs.db
 *.dump
 /storage/logs/*
 !/storage/logs/.gitignore
+# Lab 6: a stray SQLite test database was committed in Lab 5 — never again
+/campus_events_test*
+*.sqlite
+*.sqlite3
+*.db

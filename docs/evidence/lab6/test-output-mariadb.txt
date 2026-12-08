@@ -1,0 +1,72 @@
+$ DB_CONNECTION=mysql DB_DATABASE=campus_events_test php artisan test   (MariaDB 10.4.32-MariaDB)
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\ClientScriptingTest
+  ✓ availability endpoint returns remaining seats as json                9.17s  
+  ✓ full event reports zero remaining                                    0.07s  
+  ✓ unknown event returns 404 json                                       0.02s  
+  ✓ closed event returns 422 with message                                0.06s  
+  ✓ failure simulation is disabled outside local                         0.05s  
+  ✓ failure simulation works in local for manual tests                   0.07s  
+  ✓ server side filter works without javascript                          0.09s  
+  ✓ invalid filter values are ignored                                    0.12s  
+  ✓ pages have no inline event handlers and load the module              0.13s  
+  ✓ javascript sources avoid inline handlers globals and inner html      0.01s  
+  ✓ registration form keeps native constraints and enhancement hooks     0.08s  
+  ✓ in person needs are saved and online needs are dropped               0.22s  
+  ✓ needs longer than 300 characters are rejected with error summary     0.06s  
+  ✓ event text is escaped not inserted as html                           0.05s  
+
+   PASS  Tests\Feature\EarlierLabContentTest
+  ✓ home keeps lab1 about section and links                              0.07s  
+  ✓ home keeps lab1 emblem image with alt text                           0.05s  
+  ✓ home keeps lab2 responsive schedule table                            0.05s  
+  ✓ schedule lists the same published events as the cards                0.06s  
+  ✓ navbar keeps lab2 section links                                      0.05s  
+  ✓ seeded classic events keep the lab2 descriptions and venues          0.07s  
+
+   PASS  Tests\Feature\EventCrudTest
+  ✓ index is paginated and keeps filters                                 0.07s  
+  ✓ show displays event and registrations                                0.05s  
+  ✓ store creates event with full free seats                             0.04s  
+  ✓ store rejects invalid input and repopulates form                     0.02s  
+  ✓ update changes event and recalculates free seats                     0.07s  
+  ✓ update rejects capacity below registrations                          0.05s  
+  ✓ delete requires a confirmation page first                            0.04s  
+  ✓ destroy deletes event and cascades registrations                     0.05s  
+  ✓ unknown event returns 404 for organizer pages                        0.02s  
+  ✓ successful registration is saved and takes a seat                    0.05s  
+  ✓ duplicate registration is rejected                                   0.06s  
+  ✓ service rejects duplicate even without form validation               0.04s  
+  ✓ full event is rejected                                               0.06s  
+  ✓ draft or cancelled event cannot be registered                        0.04s  
+  ✓ transaction rolls back when second operation fails                   0.05s  
+  ✓ database unique key blocks duplicate rows                            0.05s  
+  ✓ seeder creates 12 events without exceeding capacity                  0.08s  
+
+   PASS  Tests\Feature\EventPageTest
+  ✓ event list returns 200                                               0.06s  
+  ✓ known event detail returns 200                                       0.05s  
+  ✓ unknown event detail returns 404                                     0.04s  
+  ✓ draft event detail returns 404                                       0.07s  
+  ✓ non numeric event id returns 404                                     0.05s  
+  ✓ invalid registration redirects back with errors                      0.07s  
+  ✓ invalid registration never reaches confirmation                      0.06s  
+  ✓ valid registration shows confirmation                                0.06s  
+  ✓ confirmation page without valid submit redirects home                0.05s  
+  ✓ user input is escaped in output                                      0.05s  
+
+   PASS  Tests\Feature\ExplorerTest
+  ✓ explorer page has one mount element with configuration only          0.02s  
+  ✓ events json is paginated and only lists published events             0.06s  
+  ✓ events json filters by search category and availability              0.06s  
+  ✓ invalid filter values are rejected with 422                          0.01s  
+  ✓ registration json success returns 201 and new capacity               0.05s  
+  ✓ registration json validation errors use field keys                   0.07s  
+  ✓ full event is rejected by the server even if the client sends it     0.04s  
+
+  Tests:    55 passed (313 assertions)
+  Duration: 12.35s
+

@@ -116,13 +116,21 @@ class ClientScriptingTest extends TestCase
 
     public function test_javascript_sources_avoid_inline_handlers_globals_and_inner_html(): void
     {
-        $files = array_merge(glob(resource_path('js').'/*.js'), glob(resource_path('js').'/modules/*.js'));
-        $this->assertCount(4, $files);
+        // Lab 6 adds the Vue explorer: its .js and .vue files follow the same rules.
+        $files = array_merge(
+            glob(resource_path('js').'/*.js'),
+            glob(resource_path('js').'/modules/*.js'),
+            glob(resource_path('js').'/vue/*.vue'),
+            glob(resource_path('js').'/vue/components/*.vue'),
+            glob(resource_path('js').'/vue/services/*.js'),
+        );
+        $this->assertCount(10, $files);
 
         foreach ($files as $file) {
             $source = file_get_contents($file);
             $this->assertStringNotContainsString('innerHTML', $source, basename($file));
-            $this->assertStringNotContainsString('window.', str_replace(['window.history', 'window.location', 'window.setTimeout', 'window.clearTimeout'], '', $source), basename($file));
+            $this->assertStringNotContainsString('v-html', $source, basename($file));
+            $this->assertStringNotContainsString('window.', str_replace(['window.history', 'window.location', 'window.setTimeout', 'window.clearTimeout', 'window.addEventListener', 'window.removeEventListener'], '', $source), basename($file));
             $this->assertStringNotContainsString('onclick', $source, basename($file));
         }
     }
