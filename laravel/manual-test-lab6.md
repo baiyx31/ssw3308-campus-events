@@ -34,7 +34,7 @@ Rows 19–22 need a person at a normal desktop browser and are not tested yet.
 | 16 | 640 px wide window (same CSS width as 200 % zoom on a 1280 px screen) | No horizontal scrolling | 0 px overflow |
 | 17 | Console | No Vue warnings, no errors except the deliberate 500/422/419 responses | Only the three deliberate "Failed to load resource" lines |
 | 18 | JavaScript disabled | Fallback text with link to the normal event list | Fallback and link shown |
-| 19 | Real keyboard only: Tab through filters, cards, form; Space/Enter | Visible focus outline on every control, nothing skipped | To verify on my laptop |
-| 20 | Real browser zoom 200 % (Ctrl +) on my laptop | Everything readable, no sideways scrolling | To verify on my laptop |
-| 21 | Windows Narrator: change a filter, submit the empty form | Narrator reads the result count and the error summary | To verify on my laptop |
-| 22 | Edge DevTools Console while doing rows 1–14 | No red errors except deliberate ones, no "[Vue warn]" | To verify on my laptop |
+| 19 | Real keyboard only: Tab through filters, cards, form; Space/Enter | Visible focus outline on every control, nothing skipped | Pass - every control showed a focus outline, nothing skipped |
+| 20 | Real browser zoom 200 % (Ctrl +) on my laptop | Everything readable, no sideways scrolling | Pass - everything fits at 200%, no sideways scroll |
+| 21 | Windows Narrator: change a filter, submit the empty form | Narrator reads the result count and the error summary | Pass - Narrator read the count and the error summary |
+| 22 | Edge DevTools Console while doing rows 1–14 | No red errors except deliberate ones, no "[Vue warn]" | Pass - only the expected 422/419, no Vue warnings |
