@@ -14,10 +14,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Same descriptions and venues as the Lab 2 / Lab 2b page.
         $classics = [
-            ['Tech Hackathon 2026', 'A 24-hour programming competition for students.', 'Engineering Block, Lab 3', 40],
-            ['Campus Music Festival', 'Live music performances held at the university hall.', 'Main University Hall', 120],
-            ['Sports Day', 'Inter-faculty sports competition on the main field.', 'Main Sports Field', 200],
+            ['Tech Hackathon 2026', 'A 24 hours programming competition for students.', 'Computer Centre Lab', 40],
+            ['Campus Music Festival', 'Live music performance held at university hall.', 'University Hall', 120],
+            ['Sports Day', 'Inter-faculty sports competition.', 'Main Stadium', 200],
         ];
 
         foreach ($classics as $i => [$title, $description, $venue, $capacity]) {

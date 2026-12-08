@@ -1,28 +1,36 @@
 
    PASS  Tests\Unit\ExampleTest
-  ✓ that true is true                                                    0.01s  
+  ✓ that true is true
+
+   PASS  Tests\Feature\EarlierLabContentTest
+  ✓ home keeps lab1 about section and links                              0.34s  
+  ✓ home keeps lab1 emblem image with alt text                           0.01s  
+  ✓ home keeps lab2 responsive schedule table                            0.01s  
+  ✓ schedule lists the same published events as the cards                0.01s  
+  ✓ navbar keeps lab2 section links                                      0.01s  
+  ✓ seeded classic events keep the lab2 descriptions and venues          0.03s  
 
    PASS  Tests\Feature\EventCrudTest
-  ✓ index is paginated and keeps filters                                 0.34s  
-  ✓ show displays event and registrations                                0.02s  
+  ✓ index is paginated and keeps filters                                 0.03s  
+  ✓ show displays event and registrations                                0.01s  
   ✓ store creates event with full free seats                             0.02s  
-  ✓ store rejects invalid input and repopulates form                     0.02s  
+  ✓ store rejects invalid input and repopulates form                     0.01s  
   ✓ update changes event and recalculates free seats                     0.02s  
   ✓ update rejects capacity below registrations                          0.02s  
-  ✓ delete requires a confirmation page first                            0.02s  
-  ✓ destroy deletes event and cascades registrations                     0.02s  
-  ✓ unknown event returns 404 for organizer pages                        0.02s  
-  ✓ successful registration is saved and takes a seat                    0.03s  
+  ✓ delete requires a confirmation page first                            0.01s  
+  ✓ destroy deletes event and cascades registrations                     0.01s  
+  ✓ unknown event returns 404 for organizer pages                        0.01s  
+  ✓ successful registration is saved and takes a seat                    0.02s  
   ✓ duplicate registration is rejected                                   0.02s  
   ✓ service rejects duplicate even without form validation               0.01s  
   ✓ full event is rejected                                               0.02s  
-  ✓ draft or cancelled event cannot be registered                        0.02s  
+  ✓ draft or cancelled event cannot be registered                        0.01s  
   ✓ transaction rolls back when second operation fails                   0.01s  
   ✓ database unique key blocks duplicate rows                            0.01s  
   ✓ seeder creates 12 events without exceeding capacity                  0.03s  
 
    PASS  Tests\Feature\EventPageTest
-  ✓ event list returns 200                                               0.02s  
+  ✓ event list returns 200                                               0.03s  
   ✓ known event detail returns 200                                       0.01s  
   ✓ unknown event detail returns 404                                     0.01s  
   ✓ draft event detail returns 404                                       0.01s  
@@ -31,8 +39,8 @@
   ✓ invalid registration never reaches confirmation                      0.02s  
   ✓ valid registration shows confirmation                                0.02s  
   ✓ confirmation page without valid submit redirects home                0.01s  
-  ✓ user input is escaped in output                                      0.02s  
+  ✓ user input is escaped in output                                      0.01s  
 
-  Tests:    28 passed (138 assertions)
-  Duration: 0.89s
+  Tests:    34 passed (164 assertions)
+  Duration: 0.98s
 

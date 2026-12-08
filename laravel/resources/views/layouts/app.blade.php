@@ -21,6 +21,9 @@
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Events</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#featured">Featured Events</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#schedule">Schedule</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#register">Register</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('organizer.events.index') }}">Organizer</a></li>
                     </ul>
