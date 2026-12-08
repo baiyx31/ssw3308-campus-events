@@ -5,24 +5,30 @@ import { ApiError } from '../services/events-api.js';
 // Registration form with controlled fields (v-model). Client hints help the
 // user, but the form is "novalidate" and always lets Laravel decide: the
 // server's 422 errors are mapped back onto the fields.
+// Lab 7: name and email come from the logged-in account, so the form only
+// asks for attendance, needs and terms. 401/403/409 from /api/v1 are shown
+// in the same summary.
 const props = defineProps({
     event: { type: Object, default: null },
     api: { type: Object, required: true },
+    user: {
+        type: Object,
+        default: null,
+        validator: (u) => u === null || (typeof u.name === 'string' && ['student', 'organizer'].includes(u.role)),
+    },
+    loginUrl: { type: String, default: '/login' },
 });
 
 const emit = defineEmits({
     registered: (payload) => Number.isInteger(payload?.event?.id),
 });
 
-const NAME_MAX = 100;
-const FIELDS = ['name', 'email', 'attendance_mode', 'accessibility_needs', 'terms', 'event_id'];
-const LABELS = {
-    name: 'Full name', email: 'Email', attendance_mode: 'Attendance', accessibility_needs: 'Accessibility needs',
-    terms: 'Terms', event_id: 'Event',
-};
+const NEEDS_MAX = 300;
+const FIELDS = ['attendance_mode', 'accessibility_needs', 'terms'];
+const LABELS = { attendance_mode: 'Attendance', accessibility_needs: 'Accessibility needs', terms: 'Terms' };
 
 function blankForm() {
-    return { name: '', email: '', attendance_mode: 'online', accessibility_needs: '', terms: false };
+    return { attendance_mode: 'online', accessibility_needs: '', terms: false };
 }
 
 const form = reactive(blankForm());
@@ -30,12 +36,12 @@ const fieldErrors = ref({});
 const summary = ref('');
 const success = ref('');
 const submitting = ref(false);
+const needsLogin = ref(false);
 const summaryEl = ref(null);
 const headingEl = ref(null);
 
-const nameLeft = computed(() => NAME_MAX - form.name.length);
-const emailHint = computed(() => (form.email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)
-    ? 'This does not look like an email address yet.' : ''));
+const needsLeft = computed(() => NEEDS_MAX - form.accessibility_needs.length);
+const isStudent = computed(() => props.user?.role === 'student');
 const errorList = computed(() => FIELDS.filter((f) => fieldErrors.value[f])
     .map((f) => ({ field: f, label: LABELS[f], message: fieldErrors.value[f] })));
 
@@ -43,6 +49,7 @@ watch(() => props.event?.id, () => {
     fieldErrors.value = {};
     summary.value = '';
     success.value = '';
+    needsLogin.value = false;
 });
 
 function describedBy(field, extra = '') {
@@ -56,12 +63,10 @@ async function submit() {
     fieldErrors.value = {};
     summary.value = '';
     success.value = '';
+    needsLogin.value = false;
 
     try {
-        const result = await props.api.register({
-            event_id: props.event.id,
-            name: form.name,
-            email: form.email,
+        const result = await props.api.register(props.event.id, {
             attendance_mode: form.attendance_mode,
             accessibility_needs: form.attendance_mode === 'in_person' ? form.accessibility_needs : '',
             terms: form.terms,
@@ -78,6 +83,9 @@ async function submit() {
             fieldErrors.value = mapped;
             const count = Object.keys(mapped).length;
             summary.value = `Please fix ${count} ${count === 1 ? 'problem' : 'problems'} below.`;
+        } else if (error instanceof ApiError && error.status === 401) {
+            needsLogin.value = true;
+            summary.value = 'Please log in with your student account to register.';
         } else {
             summary.value = error instanceof ApiError ? error.message : 'Something went wrong. Please try again.';
         }
@@ -112,8 +120,16 @@ defineExpose({ focusHeading });
 
                 <div v-if="success" class="alert alert-success" role="status" data-success>{{ success }}</div>
 
+                <p v-if="!props.user" class="alert alert-info" data-login-required>
+                    <a :href="props.loginUrl">Log in with your student account</a> to register.
+                </p>
+                <p v-else-if="!isStudent" class="alert alert-secondary" data-organizer-note>
+                    Organizer accounts cannot register for events.
+                </p>
+
                 <div v-if="summary" ref="summaryEl" class="alert alert-danger" role="alert" tabindex="-1" data-summary>
                     <p class="mb-1 fw-semibold">{{ summary }}</p>
+                    <p v-if="needsLogin" class="mb-1"><a :href="props.loginUrl">Go to the login page</a></p>
                     <ul v-if="errorList.length" class="mb-0">
                         <li v-for="item in errorList" :key="item.field">
                             <a :href="`#reg-${item.field}`">{{ item.label }}: {{ item.message }}</a>
@@ -121,25 +137,8 @@ defineExpose({ focusHeading });
                     </ul>
                 </div>
 
-                <form novalidate @submit.prevent="submit">
-                    <div class="mb-3">
-                        <label for="reg-name" class="form-label">Full name</label>
-                        <input id="reg-name" v-model="form.name" type="text" class="form-control"
-                               :class="{ 'is-invalid': fieldErrors.name }" :maxlength="NAME_MAX" autocomplete="name"
-                               :aria-invalid="fieldErrors.name ? 'true' : undefined"
-                               :aria-describedby="describedBy('name', 'reg-name-hint')">
-                        <div id="reg-name-hint" class="form-text">{{ nameLeft }} characters left.</div>
-                        <div v-if="fieldErrors.name" id="reg-name-error" class="invalid-feedback">{{ fieldErrors.name }}</div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="reg-email" class="form-label">Email</label>
-                        <input id="reg-email" v-model="form.email" type="email" class="form-control"
-                               :class="{ 'is-invalid': fieldErrors.email }" autocomplete="email"
-                               :aria-invalid="fieldErrors.email ? 'true' : undefined"
-                               :aria-describedby="describedBy('email', emailHint ? 'reg-email-hint' : '')">
-                        <div v-if="emailHint" id="reg-email-hint" class="form-text">{{ emailHint }}</div>
-                        <div v-if="fieldErrors.email" id="reg-email-error" class="invalid-feedback">{{ fieldErrors.email }}</div>
-                    </div>
+                <form v-if="isStudent" novalidate @submit.prevent="submit">
+                    <p class="mb-3" data-registering-as>Registering as <strong>{{ props.user.name }}</strong>.</p>
                     <fieldset class="mb-3">
                         <legend id="reg-attendance_mode" class="form-label fs-6" tabindex="-1">Attendance</legend>
                         <div class="form-check form-check-inline">
@@ -155,8 +154,10 @@ defineExpose({ focusHeading });
                     <div v-if="form.attendance_mode === 'in_person'" class="mb-3">
                         <label for="reg-accessibility_needs" class="form-label">Accessibility needs (optional)</label>
                         <textarea id="reg-accessibility_needs" v-model="form.accessibility_needs" class="form-control"
-                                  :class="{ 'is-invalid': fieldErrors.accessibility_needs }" maxlength="300" rows="2"
-                                  :aria-describedby="describedBy('accessibility_needs')"></textarea>
+                                  :class="{ 'is-invalid': fieldErrors.accessibility_needs }" :maxlength="NEEDS_MAX" rows="2"
+                                  :aria-invalid="fieldErrors.accessibility_needs ? 'true' : undefined"
+                                  :aria-describedby="describedBy('accessibility_needs', 'reg-needs-hint')"></textarea>
+                        <div id="reg-needs-hint" class="form-text">{{ needsLeft }} characters left.</div>
                         <div v-if="fieldErrors.accessibility_needs" id="reg-accessibility_needs-error" class="invalid-feedback">{{ fieldErrors.accessibility_needs }}</div>
                     </div>
                     <div class="form-check mb-3">
@@ -166,7 +167,6 @@ defineExpose({ focusHeading });
                         <label class="form-check-label" for="reg-terms">I accept the event terms</label>
                         <div v-if="fieldErrors.terms" id="reg-terms-error" class="invalid-feedback">{{ fieldErrors.terms }}</div>
                     </div>
-                    <p v-if="fieldErrors.event_id" id="reg-event_id" class="text-danger" tabindex="-1">{{ fieldErrors.event_id }}</p>
                     <button type="submit" class="btn btn-primary" :disabled="submitting">
                         {{ submitting ? 'Sending…' : 'Register' }}
                     </button>

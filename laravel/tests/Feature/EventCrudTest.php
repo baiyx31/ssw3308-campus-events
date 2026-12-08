@@ -5,7 +5,9 @@ namespace Tests\Feature;
 use App\Exceptions\RegistrationRejected;
 use App\Models\Event;
 use App\Models\Registration;
+use App\Models\User;
 use App\Services\RegistrationService;
+use Database\Factories\EventFactory;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use RuntimeException;
@@ -14,6 +16,23 @@ use Tests\TestCase;
 class EventCrudTest extends TestCase
 {
     use RefreshDatabase;
+
+    private User $owner;
+
+    private User $sam;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->owner = $this->organizer();
+        $this->sam = $this->student(['name' => 'Sam Lee', 'email' => 'sam.lee@example.test']);
+    }
+
+    /** Event owned by $this->owner. */
+    private function ownEvent(): EventFactory
+    {
+        return Event::factory()->for($this->owner, 'organizer');
+    }
 
     private function validEvent(array $overrides = []): array
     {
@@ -31,8 +50,6 @@ class EventCrudTest extends TestCase
     private function registrationFor(Event $event, array $overrides = []): array
     {
         return array_merge([
-            'name' => 'Sam Lee',
-            'email' => 'sam.lee@example.test',
             'event_id' => $event->id,
             'attendance_mode' => 'online',
             'terms' => '1',
@@ -43,10 +60,10 @@ class EventCrudTest extends TestCase
 
     public function test_index_is_paginated_and_keeps_filters(): void
     {
-        Event::factory()->count(7)->create(['venue' => 'Library Seminar Room']);
-        Event::factory()->count(3)->draft()->create(['venue' => 'Library Seminar Room']);
+        $this->ownEvent()->count(7)->create(['venue' => 'Library Seminar Room']);
+        $this->ownEvent()->count(3)->draft()->create(['venue' => 'Library Seminar Room']);
 
-        $response = $this->get(route('organizer.events.index', ['status' => 'published', 'q' => 'Library']));
+        $response = $this->actingAs($this->owner)->get(route('organizer.events.index', ['status' => 'published', 'q' => 'Library']));
 
         $response->assertOk()->assertSee('of 7 events');
         $this->assertSame(5, $response->viewData('events')->count());
@@ -56,10 +73,10 @@ class EventCrudTest extends TestCase
 
     public function test_show_displays_event_and_registrations(): void
     {
-        $event = Event::factory()->create(['title' => 'Chess Night']);
+        $event = $this->ownEvent()->create(['title' => 'Chess Night']);
         Registration::factory()->for($event)->create(['name' => 'Jordan Lim']);
 
-        $this->get(route('organizer.events.show', $event))
+        $this->actingAs($this->owner)->get(route('organizer.events.show', $event))
             ->assertOk()->assertSee('Chess Night')->assertSee('Jordan Lim');
     }
 
@@ -67,7 +84,7 @@ class EventCrudTest extends TestCase
 
     public function test_store_creates_event_with_full_free_seats(): void
     {
-        $this->post(route('organizer.events.store'), $this->validEvent())
+        $this->actingAs($this->owner)->post(route('organizer.events.store'), $this->validEvent())
             ->assertRedirect()
             ->assertSessionHas('success');
 
@@ -78,7 +95,7 @@ class EventCrudTest extends TestCase
 
     public function test_store_rejects_invalid_input_and_repopulates_form(): void
     {
-        $this->from(route('organizer.events.create'))
+        $this->actingAs($this->owner)->from(route('organizer.events.create'))
             ->post(route('organizer.events.store'), $this->validEvent([
                 'title' => '', 'capacity' => 0, 'status' => 'hidden', 'starts_at' => 'not a date',
             ]))
@@ -93,10 +110,10 @@ class EventCrudTest extends TestCase
 
     public function test_update_changes_event_and_recalculates_free_seats(): void
     {
-        $event = Event::factory()->withCapacity(10)->create();
-        app(RegistrationService::class)->register($event->id, ['name' => 'A B', 'email' => 'a@example.test', 'attendance_mode' => 'online']);
+        $event = $this->ownEvent()->withCapacity(10)->create();
+        app(RegistrationService::class)->register($event->id, $this->student(), ['attendance_mode' => 'online']);
 
-        $this->put(route('organizer.events.update', $event), $this->validEvent(['title' => 'Renamed', 'capacity' => 20]))
+        $this->actingAs($this->owner)->put(route('organizer.events.update', $event), $this->validEvent(['title' => 'Renamed', 'capacity' => 20]))
             ->assertRedirect(route('organizer.events.show', $event))
             ->assertSessionHas('success');
 
@@ -107,13 +124,13 @@ class EventCrudTest extends TestCase
 
     public function test_update_rejects_capacity_below_registrations(): void
     {
-        $event = Event::factory()->withCapacity(5)->create();
+        $event = $this->ownEvent()->withCapacity(5)->create();
         $service = app(RegistrationService::class);
         foreach (['a', 'b', 'c'] as $who) {
-            $service->register($event->id, ['name' => 'Person '.$who, 'email' => $who.'@example.test', 'attendance_mode' => 'online']);
+            $service->register($event->id, $this->student(['email' => $who.'@example.test']), ['attendance_mode' => 'online']);
         }
 
-        $this->from(route('organizer.events.edit', $event))
+        $this->actingAs($this->owner)->from(route('organizer.events.edit', $event))
             ->put(route('organizer.events.update', $event), $this->validEvent(['capacity' => 2]))
             ->assertSessionHasErrors('capacity');
 
@@ -124,19 +141,19 @@ class EventCrudTest extends TestCase
 
     public function test_delete_requires_a_confirmation_page_first(): void
     {
-        $event = Event::factory()->create(['title' => 'Film Night']);
+        $event = $this->ownEvent()->create(['title' => 'Film Night']);
 
-        $this->get(route('organizer.events.delete', $event))
+        $this->actingAs($this->owner)->get(route('organizer.events.delete', $event))
             ->assertOk()->assertSee('Delete this event?')->assertSee('Film Night');
         $this->assertDatabaseHas('events', ['id' => $event->id]);
     }
 
     public function test_destroy_deletes_event_and_cascades_registrations(): void
     {
-        $event = Event::factory()->create();
+        $event = $this->ownEvent()->create();
         Registration::factory()->count(2)->for($event)->create();
 
-        $this->delete(route('organizer.events.destroy', $event))
+        $this->actingAs($this->owner)->delete(route('organizer.events.destroy', $event))
             ->assertRedirect(route('organizer.events.index'))
             ->assertSessionHas('success');
 
@@ -146,8 +163,8 @@ class EventCrudTest extends TestCase
 
     public function test_unknown_event_returns_404_for_organizer_pages(): void
     {
-        $this->get('/organizer/events/999999')->assertNotFound();
-        $this->get('/organizer/events/999999/edit')->assertNotFound();
+        $this->actingAs($this->owner)->get('/organizer/events/999999')->assertNotFound();
+        $this->actingAs($this->owner)->get('/organizer/events/999999/edit')->assertNotFound();
     }
 
     // ---------- Registrations and integrity ----------
@@ -156,7 +173,7 @@ class EventCrudTest extends TestCase
     {
         $event = Event::factory()->withCapacity(3)->create();
 
-        $this->post(route('registrations.store'), $this->registrationFor($event))
+        $this->actingAs($this->sam)->post(route('registrations.store'), $this->registrationFor($event))
             ->assertRedirect(route('registrations.confirmation'));
 
         $this->assertDatabaseHas('registrations', ['event_id' => $event->id, 'email' => 'sam.lee@example.test']);
@@ -166,12 +183,12 @@ class EventCrudTest extends TestCase
     public function test_duplicate_registration_is_rejected(): void
     {
         $event = Event::factory()->withCapacity(3)->create();
-        $this->post(route('registrations.store'), $this->registrationFor($event));
+        $this->actingAs($this->sam)->post(route('registrations.store'), $this->registrationFor($event));
 
-        $this->from(route('home'))
-            ->post(route('registrations.store'), $this->registrationFor($event, ['email' => 'SAM.LEE@example.test']))
+        $this->actingAs($this->sam)->from(route('home'))
+            ->post(route('registrations.store'), $this->registrationFor($event))
             ->assertRedirect(route('home'))
-            ->assertSessionHasErrors('email');
+            ->assertSessionHasErrors(['event_id' => 'You are already registered for this event.']);
 
         $this->assertDatabaseCount('registrations', 1);
         $this->assertSame(2, $event->fresh()->remaining_capacity);
@@ -181,20 +198,20 @@ class EventCrudTest extends TestCase
     {
         $event = Event::factory()->withCapacity(3)->create();
         $service = app(RegistrationService::class);
-        $data = ['name' => 'Sam Lee', 'email' => 'sam@example.test', 'attendance_mode' => 'online'];
-        $service->register($event->id, $data);
+        $data = ['attendance_mode' => 'online'];
+        $service->register($event->id, $this->sam, $data);
 
         $this->expectException(RegistrationRejected::class);
-        $service->register($event->id, $data);
+        $service->register($event->id, $this->sam, $data);
     }
 
     public function test_full_event_is_rejected(): void
     {
         $event = Event::factory()->withCapacity(1)->create();
-        $this->post(route('registrations.store'), $this->registrationFor($event));
+        $this->actingAs($this->sam)->post(route('registrations.store'), $this->registrationFor($event));
 
-        $this->from(route('home'))
-            ->post(route('registrations.store'), $this->registrationFor($event, ['email' => 'late@example.test']))
+        $this->actingAs($this->student(['email' => 'late@example.test']))->from(route('home'))
+            ->post(route('registrations.store'), $this->registrationFor($event))
             ->assertRedirect(route('home'))
             ->assertSessionHasErrors(['event_id' => 'Sorry, this event is full.']);
 
@@ -207,8 +224,8 @@ class EventCrudTest extends TestCase
         $draft = Event::factory()->draft()->create();
         $cancelled = Event::factory()->cancelled()->create();
 
-        $this->post(route('registrations.store'), $this->registrationFor($draft))->assertSessionHasErrors('event_id');
-        $this->post(route('registrations.store'), $this->registrationFor($cancelled))->assertSessionHasErrors('event_id');
+        $this->actingAs($this->sam)->post(route('registrations.store'), $this->registrationFor($draft))->assertSessionHasErrors('event_id');
+        $this->actingAs($this->sam)->post(route('registrations.store'), $this->registrationFor($cancelled))->assertSessionHasErrors('event_id');
         $this->assertDatabaseCount('registrations', 0);
     }
 
@@ -222,9 +239,8 @@ class EventCrudTest extends TestCase
         });
 
         try {
-            app(RegistrationService::class)->register($event->id, [
-                'name' => 'Rollback Test', 'email' => 'rollback@example.test', 'attendance_mode' => 'online',
-            ]);
+            $rollback = $this->student(['email' => 'rollback@example.test']);
+            app(RegistrationService::class)->register($event->id, $rollback, ['attendance_mode' => 'online']);
             $this->fail('The simulated failure should have been thrown.');
         } catch (RuntimeException $e) {
             $this->assertSame('Simulated failure while taking a seat', $e->getMessage());
@@ -251,6 +267,8 @@ class EventCrudTest extends TestCase
         $this->seed();
 
         $this->assertSame(12, Event::count());
+        $this->assertSame(0, Event::whereNull('organizer_id')->count());
+        $this->assertSame(0, Registration::whereNull('user_id')->count());
         $this->assertGreaterThanOrEqual(4, Event::distinct()->count('status'));
         foreach (Event::withCount('registrations')->get() as $event) {
             $this->assertLessThanOrEqual($event->capacity, $event->registrations_count);

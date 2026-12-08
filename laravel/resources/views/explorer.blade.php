@@ -19,7 +19,9 @@
     <div id="event-explorer"
          data-api-base="{{ $config['apiBase'] }}"
          data-csrf-token="{{ $config['csrfToken'] }}"
-         data-categories="{{ json_encode($config['categories']) }}">
+         data-categories="{{ json_encode($config['categories']) }}"
+         data-user="{{ json_encode($config['user']) }}"
+         data-login-url="{{ $config['loginUrl'] }}">
         <p class="alert alert-secondary">
             The explorer needs JavaScript.
             <a href="{{ route('home') }}">Use the standard event list and registration form instead.</a>

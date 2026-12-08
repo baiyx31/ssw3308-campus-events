@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Event;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -15,6 +16,8 @@ class EventPageTest extends TestCase
 
     private Event $event;
 
+    private User $alex;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -22,13 +25,12 @@ class EventPageTest extends TestCase
             'title' => 'Campus Music Festival',
             'venue' => 'Main University Hall',
         ]);
+        $this->alex = $this->student(['name' => 'Alex Tan', 'email' => 'alex.tan@example.test']);
     }
 
     private function validRegistration(array $overrides = []): array
     {
         return array_merge([
-            'name' => 'Alex Tan',
-            'email' => 'alex.tan@example.test',
             'event_id' => $this->event->id,
             'attendance_mode' => 'in_person',
             'terms' => '1',
@@ -74,27 +76,25 @@ class EventPageTest extends TestCase
 
     public function test_invalid_registration_redirects_back_with_errors(): void
     {
-        $this->from(route('home'))
+        $this->actingAs($this->alex)->from(route('home'))
             ->post(route('registrations.store'), $this->validRegistration([
-                'name' => '',
-                'email' => 'not-an-email',
                 'event_id' => 999999,
                 'attendance_mode' => 'teleport',
                 'terms' => null,
             ]))
             ->assertStatus(302)
             ->assertRedirect(route('home'))
-            ->assertSessionHasErrors(['name', 'email', 'event_id', 'attendance_mode', 'terms'])
-            ->assertSessionHasInput('email', 'not-an-email');
+            ->assertSessionHasErrors(['event_id', 'attendance_mode', 'terms'])
+            ->assertSessionHasInput('attendance_mode', 'teleport');
 
         $this->assertDatabaseCount('registrations', 0);
     }
 
     public function test_invalid_registration_never_reaches_confirmation(): void
     {
-        $this->from(route('home'))
+        $this->actingAs($this->alex)->from(route('home'))
             ->followingRedirects()
-            ->post(route('registrations.store'), $this->validRegistration(['email' => '']))
+            ->post(route('registrations.store'), $this->validRegistration(['terms' => '']))
             ->assertOk()
             ->assertSee('Please fix the following')
             ->assertDontSee('Registration confirmed');
@@ -102,7 +102,7 @@ class EventPageTest extends TestCase
 
     public function test_valid_registration_shows_confirmation(): void
     {
-        $this->followingRedirects()
+        $this->actingAs($this->alex)->followingRedirects()
             ->post(route('registrations.store'), $this->validRegistration())
             ->assertOk()
             ->assertSee('Registration confirmed')
@@ -112,13 +112,17 @@ class EventPageTest extends TestCase
 
     public function test_confirmation_page_without_valid_submit_redirects_home(): void
     {
-        $this->get(route('registrations.confirmation'))->assertRedirect(route('home'));
+        $this->actingAs($this->alex)->get(route('registrations.confirmation'))->assertRedirect(route('home'));
+        auth()->logout();
+        $this->get(route('registrations.confirmation'))->assertRedirect(route('login'));
     }
 
     public function test_user_input_is_escaped_in_output(): void
     {
-        $this->followingRedirects()
-            ->post(route('registrations.store'), $this->validRegistration(['name' => '<script>alert(1)</script>']))
+        $this->alex->forceFill(['name' => '<script>alert(1)</script>'])->save();
+
+        $this->actingAs($this->alex)->followingRedirects()
+            ->post(route('registrations.store'), $this->validRegistration())
             ->assertOk()
             ->assertDontSee('<script>alert(1)</script>', false)
             ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false);

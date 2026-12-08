@@ -1,0 +1,21 @@
+$ php artisan migrate:fresh --seed   (MariaDB 10.4.32)
+
+  Dropping all tables ................................................ 4s DONE
+
+   INFO  Preparing database.  
+
+  Creating migration table ..................................... 314.12ms DONE
+
+   INFO  Running migrations.  
+
+  0001_01_01_000000_create_users_table ............................... 2s DONE
+  0001_01_01_000001_create_cache_table ............................... 2s DONE
+  0001_01_01_000002_create_jobs_table ................................ 3s DONE
+  2026_12_01_000100_create_events_table .............................. 1s DONE
+  2026_12_01_000200_create_registrations_table ....................... 1s DONE
+  2026_12_02_000300_add_category_and_needs_columns ............. 584.57ms DONE
+  2026_12_08_000400_add_roles_and_ownership .......................... 2s DONE
+
+
+   INFO  Seeding database.  
+

@@ -15,7 +15,7 @@ class Registration extends Model
     public const ATTENDANCE_MODES = ['in_person', 'online'];
 
     /**
-     * event_id is set through the relationship, never from raw form input.
+     * event_id and user_id are set through relationships, never from raw input.
      *
      * @var list<string>
      */
@@ -32,5 +32,13 @@ class Registration extends Model
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }

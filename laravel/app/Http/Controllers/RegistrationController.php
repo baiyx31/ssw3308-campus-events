@@ -4,27 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\RegistrationRejected;
 use App\Http\Requests\StoreRegistrationRequest;
-use App\Models\Registration;
 use App\Services\RegistrationService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
+/**
+ * Blade registration form. Only HTTP work here: the rules (open event,
+ * duplicate, capacity, needs only in person) are in RegistrationService.
+ */
 class RegistrationController extends Controller
 {
-    public function store(StoreRegistrationRequest $request, RegistrationService $service): RedirectResponse
+    public function __construct(private readonly RegistrationService $registrations) {}
+
+    public function store(StoreRegistrationRequest $request): RedirectResponse
     {
         $data = $request->validated();
 
         try {
-            $registration = $service->register((int) $data['event_id'], [
-                'name' => $data['name'],
-                'email' => $data['email'],
-                'attendance_mode' => $data['attendance_mode'],
-                // Needs only make sense for people attending in person.
-                'accessibility_needs' => $data['attendance_mode'] === 'in_person'
-                    ? ($data['accessibility_needs'] ?? null)
-                    : null,
-            ]);
+            $registration = $this->registrations->register((int) $data['event_id'], $request->user(), $data);
         } catch (RegistrationRejected $e) {
             return back()->withInput()->withErrors(['event_id' => $e->getMessage()]);
         }
@@ -33,10 +31,11 @@ class RegistrationController extends Controller
             ->with('registration_id', $registration->id);
     }
 
-    public function confirmation(): View|RedirectResponse
+    public function confirmation(Request $request): View|RedirectResponse
     {
         $id = session('registration_id');
-        $registration = $id ? Registration::with('event')->find($id) : null;
+        // Only the student's own registration can be shown here.
+        $registration = $id ? $request->user()->registrations()->with('event')->find($id) : null;
 
         if ($registration === null) {
             return redirect()->route('home');

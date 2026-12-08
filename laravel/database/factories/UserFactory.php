@@ -30,12 +30,23 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'role' => 'student',
         ];
     }
 
     /**
      * Indicate that the model's email address should be unverified.
      */
+    public function student(): static
+    {
+        return $this->state(['role' => 'student']);
+    }
+
+    public function organizer(): static
+    {
+        return $this->state(['role' => 'organizer']);
+    }
+
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [

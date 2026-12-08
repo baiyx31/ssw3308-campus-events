@@ -22,4 +22,5 @@
     </dl>
 
     <a class="btn btn-outline-primary" href="{{ route('home') }}">Back to events</a>
+    <a class="btn btn-link" href="{{ route('my.registrations') }}">My registrations</a>
 @endsection

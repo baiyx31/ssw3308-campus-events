@@ -5,16 +5,20 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreEventRequest;
 use App\Http\Requests\UpdateEventRequest;
 use App\Models\Event;
+use App\Services\EventService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
- * Organizer CRUD for events (resource controller).
+ * Organizer CRUD for events (Blade pages). Access is checked by the
+ * auth + "can:" middleware in routes/web.php (EventPolicy); the rules for
+ * owner, seats and capacity live in EventService.
  */
 class EventController extends Controller
 {
+    public function __construct(private readonly EventService $events) {}
+
     public function index(Request $request): View
     {
         $filters = [
@@ -22,7 +26,7 @@ class EventController extends Controller
             'status' => (string) $request->query('status', ''),
         ];
 
-        $events = Event::query()
+        $events = $request->user()->organizedEvents() // only MY events
             ->withCount('registrations')
             ->when($filters['q'] !== '', function ($query) use ($filters) {
                 $query->where(function ($inner) use ($filters) {
@@ -49,9 +53,7 @@ class EventController extends Controller
 
     public function store(StoreEventRequest $request): RedirectResponse
     {
-        $event = new Event($request->validated());
-        $event->remaining_capacity = $event->capacity;
-        $event->save();
+        $event = $this->events->create($request->user(), $request->validated());
 
         return redirect()->route('organizer.events.show', $event)
             ->with('success', 'Event "'.$event->title.'" was created.');
@@ -71,17 +73,10 @@ class EventController extends Controller
 
     public function update(UpdateEventRequest $request, Event $event): RedirectResponse
     {
-        DB::transaction(function () use ($request, $event) {
-            $event = Event::query()->whereKey($event->id)->lockForUpdate()->firstOrFail();
-            $taken = $event->registrations()->count();
-            $event->fill($request->validated());
-            // Free seats always follow the new capacity.
-            $event->remaining_capacity = $event->capacity - $taken;
-            $event->save();
-        });
+        $event = $this->events->update($event, $request->user(), $request->validated());
 
         return redirect()->route('organizer.events.show', $event)
-            ->with('success', 'Event "'.$event->fresh()->title.'" was updated.');
+            ->with('success', 'Event "'.$event->title.'" was updated.');
     }
 
     /**
@@ -94,10 +89,10 @@ class EventController extends Controller
         return view('organizer.events.delete', ['event' => $event]);
     }
 
-    public function destroy(Event $event): RedirectResponse
+    public function destroy(Request $request, Event $event): RedirectResponse
     {
         $title = $event->title;
-        $event->delete(); // registrations are removed by the ON DELETE CASCADE rule
+        $this->events->delete($event, $request->user());
 
         return redirect()->route('organizer.events.index')
             ->with('success', 'Event "'.$title.'" was deleted.');

@@ -1,0 +1,30 @@
+$ npm run test:js   (Node v24.22.1)
+
+> test:js
+> node --test tests/js/modules.test.js && vitest run
+
+✔ no criteria shows every card (2.417172ms)
+✔ search is case-insensitive and trimmed (0.283346ms)
+✔ category and availability combine (0.273251ms)
+✔ count text covers the empty state (0.345289ms)
+✔ character counter text (0.183305ms)
+✔ availability messages for each state (0.241312ms)
+✔ fetchAvailability: success, HTTP error and invalid JSON (1.158851ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 263.924711
+
+ RUN  v5.1.2 laravel
+
+ ✓ tests/js/vue/explorer.test.js (14 tests) 386ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  14:14:47
+   Duration  3.35s (environment 75%, tests 14%, import 7%, transform 4%)
+

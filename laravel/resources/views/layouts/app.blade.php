@@ -29,7 +29,21 @@
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#schedule">Schedule</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('home') }}#register">Register</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('explorer') }}">Explorer</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ route('organizer.events.index') }}">Organizer</a></li>
+                        @auth
+                            @if (auth()->user()->isOrganizer())
+                                <li class="nav-item"><a class="nav-link" href="{{ route('organizer.events.index') }}">My events</a></li>
+                            @else
+                                <li class="nav-item"><a class="nav-link" href="{{ route('my.registrations') }}">My registrations</a></li>
+                            @endif
+                            <li class="nav-item">
+                                <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                                    @csrf
+                                    <button type="submit" class="btn btn-link nav-link">Log out ({{ auth()->user()->name }})</button>
+                                </form>
+                            </li>
+                        @else
+                            <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Log in</a></li>
+                        @endauth
                     </ul>
                 </div>
             </div>

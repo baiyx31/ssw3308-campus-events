@@ -1,4 +1,5 @@
 // Lab 6: the only place where the Vue explorer talks to Laravel.
+// Lab 7: it now uses the versioned API /api/v1 (see README "API contract").
 // Components never call fetch() themselves; they receive this API object.
 
 export const AVAILABILITY = ['open', 'full'];
@@ -50,6 +51,19 @@ export function filtersToQuery(filters) {
 }
 
 /**
+ * Lab 7: the API uses filter[...] parameters (allowlisted on the server).
+ * The page URL keeps the short names (q, category, ...) for people.
+ */
+export function filtersToApiQuery(filters) {
+    const params = new URLSearchParams();
+    if (filters.q.trim() !== '') params.set('filter[q]', filters.q.trim());
+    if (filters.category !== '') params.set('filter[category]', filters.category);
+    if (filters.availability !== '') params.set('filter[availability]', filters.availability);
+    if (filters.page > 1) params.set('page', String(filters.page));
+    return params.toString();
+}
+
+/**
  * @param {{ baseUrl: string, csrfToken: string, fetchImpl?: typeof fetch }} options
  */
 export function createEventsApi({ baseUrl, csrfToken, fetchImpl = (...args) => fetch(...args) }) {
@@ -78,9 +92,11 @@ export function createEventsApi({ baseUrl, csrfToken, fetchImpl = (...args) => f
         }
 
         if (!response.ok) {
-            const fallback = response.status === 419
-                ? 'Your session expired. Reload the page and try again.'
-                : `The request failed (HTTP ${response.status}).`;
+            const fallback = {
+                401: 'Please log in first.',
+                403: 'You are not allowed to do this.',
+                419: 'Your session expired. Reload the page and try again.',
+            }[response.status] ?? `The request failed (HTTP ${response.status}).`;
             throw new ApiError(body?.message || fallback, response.status, body?.errors ?? {});
         }
         return body;
@@ -88,11 +104,11 @@ export function createEventsApi({ baseUrl, csrfToken, fetchImpl = (...args) => f
 
     return {
         listEvents(filters, signal) {
-            const query = filtersToQuery(filters);
+            const query = filtersToApiQuery(filters);
             return request(`${baseUrl}/events${query ? `?${query}` : ''}`, { signal });
         },
-        register(payload) {
-            return request(`${baseUrl}/registrations`, {
+        register(eventId, payload) {
+            return request(`${baseUrl}/events/${encodeURIComponent(eventId)}/registrations`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken },
                 body: JSON.stringify(payload),

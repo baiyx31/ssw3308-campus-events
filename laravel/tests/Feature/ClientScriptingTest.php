@@ -106,10 +106,15 @@ class ClientScriptingTest extends TestCase
 
     public function test_pages_have_no_inline_event_handlers_and_load_the_module(): void
     {
-        $event = Event::factory()->create();
+        $organizer = $this->organizer();
+        $event = Event::factory()->for($organizer, 'organizer')->create();
 
-        foreach (['/', "/events/{$event->id}", '/organizer/events', '/organizer/events/create'] as $url) {
+        foreach (['/', "/events/{$event->id}", '/login'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
+            $this->assertDoesNotMatchRegularExpression('/\son[a-z]+\s*=/i', $html, "Inline handler found on {$url}");
+        }
+        foreach (['/organizer/events', '/organizer/events/create', "/organizer/events/{$event->id}/edit"] as $url) {
+            $html = $this->actingAs($organizer)->get($url)->assertOk()->getContent();
             $this->assertDoesNotMatchRegularExpression('/\son[a-z]+\s*=/i', $html, "Inline handler found on {$url}");
         }
     }
@@ -139,9 +144,10 @@ class ClientScriptingTest extends TestCase
     {
         Event::factory()->create();
 
-        $this->get('/')
-            ->assertSee('name="name"', false)
-            ->assertSee('minlength="2" maxlength="100" required', false)
+        $this->actingAs($this->student(['name' => 'Aina Test']))->get('/')
+            ->assertSee('Registering as <strong>Aina Test</strong>', false)
+            ->assertDontSee('name="name"', false) // Lab 7: name/email come from the account
+            ->assertSee('name="attendance_mode" id="mode_in_person" value="in_person" required', false)
             ->assertSee('data-availability-select', false)
             ->assertSee('aria-live="polite"', false)
             ->assertDontSee('novalidate', false);
@@ -151,13 +157,13 @@ class ClientScriptingTest extends TestCase
     {
         $event = Event::factory()->create();
 
-        $this->post('/registrations', [
-            'name' => 'Aina Test', 'email' => 'aina@example.test', 'event_id' => $event->id,
+        $this->actingAs($this->student(['email' => 'aina@example.test']))->post('/registrations', [
+            'event_id' => $event->id,
             'attendance_mode' => 'in_person', 'accessibility_needs' => 'Wheelchair access', 'terms' => '1',
         ])->assertRedirect('/registrations/confirmation');
 
-        $this->post('/registrations', [
-            'name' => 'Ben Test', 'email' => 'ben@example.test', 'event_id' => $event->id,
+        $this->actingAs($this->student(['email' => 'ben@example.test']))->post('/registrations', [
+            'event_id' => $event->id,
             'attendance_mode' => 'online', 'accessibility_needs' => 'Should not be stored', 'terms' => '1',
         ])->assertRedirect('/registrations/confirmation');
 
@@ -168,15 +174,15 @@ class ClientScriptingTest extends TestCase
     public function test_needs_longer_than_300_characters_are_rejected_with_error_summary(): void
     {
         $event = Event::factory()->create();
+        $this->actingAs($this->student());
 
         $this->from('/')->post('/registrations', [
-            'name' => 'Aina Test', 'email' => 'aina@example.test', 'event_id' => $event->id,
+            'event_id' => $event->id,
             'attendance_mode' => 'in_person', 'accessibility_needs' => str_repeat('a', 301), 'terms' => '1',
         ])->assertRedirect('/')->assertSessionHasErrors('accessibility_needs');
 
         $this->followingRedirects()->from('/')->post('/registrations', [
-            'name' => 'A', 'email' => 'aina@example.test', 'event_id' => $event->id,
-            'attendance_mode' => 'in_person', 'terms' => '1',
+            'event_id' => $event->id, 'attendance_mode' => 'in_person',
         ])->assertSee('id="error-summary"', false)->assertSee('data-error-summary', false);
 
         $this->assertDatabaseCount('registrations', 0);

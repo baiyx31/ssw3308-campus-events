@@ -11,6 +11,8 @@ const props = defineProps({
     api: { type: Object, required: true },
     categories: { type: Array, default: () => [] },
     debounceMs: { type: Number, default: 300 },
+    user: { type: Object, default: null },
+    loginUrl: { type: String, default: '/login' },
 });
 
 const events = ref([]);
@@ -146,6 +148,7 @@ onBeforeUnmount(() => {
             </nav>
         </template>
 
-        <RegistrationPanel ref="panel" :event="selectedEvent" :api="props.api" @registered="onRegistered" />
+        <RegistrationPanel ref="panel" :event="selectedEvent" :api="props.api"
+                           :user="props.user" :login-url="props.loginUrl" @registered="onRegistered" />
     </div>
 </template>

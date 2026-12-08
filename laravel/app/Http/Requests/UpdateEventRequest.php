@@ -2,32 +2,28 @@
 
 namespace App\Http\Requests;
 
+/**
+ * Same field rules as create. The "capacity cannot drop below the people
+ * already registered" rule lives in EventService::update(), inside the
+ * transaction, so the Blade form and the API share one rule.
+ */
 class UpdateEventRequest extends StoreEventRequest
 {
     /**
-     * Same rules as create, plus: capacity cannot drop below the number of
-     * people who already registered.
+     * PATCH from the API may send only some fields.
      *
      * @return array<string, mixed>
      */
     public function rules(): array
     {
         $rules = parent::rules();
-        $taken = $this->route('event')->registrations()->count();
-        $rules['capacity'][] = 'min:'.max(1, $taken);
+
+        if ($this->isMethod('PATCH')) {
+            foreach ($rules as $field => $fieldRules) {
+                $rules[$field] = array_map(fn ($rule) => $rule === 'required' ? 'sometimes' : $rule, $fieldRules);
+            }
+        }
 
         return $rules;
-    }
-
-    /**
-     * @return array<string, string>
-     */
-    public function messages(): array
-    {
-        $taken = $this->route('event')->registrations()->count();
-
-        return [
-            'capacity.min' => 'Capacity cannot be lower than the '.$taken.' people already registered.',
-        ];
     }
 }

@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Event;
 use App\Models\Registration;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,8 +21,10 @@ class RegistrationFactory extends Factory
     {
         return [
             'event_id' => Event::factory(),
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
+            'user_id' => User::factory()->student(),
+            // Name and email are copied from the student account, like the real flow.
+            'name' => fn (array $attributes) => User::find($attributes['user_id'])?->name ?? fake()->name(),
+            'email' => fn (array $attributes) => User::find($attributes['user_id'])?->email ?? fake()->unique()->safeEmail(),
             'attendance_mode' => fake()->randomElement(Registration::ATTENDANCE_MODES),
         ];
     }

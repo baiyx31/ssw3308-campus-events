@@ -1,0 +1,13 @@
+[2026-12-08 14:15:25] local.WARNING: api.unauthenticated {"correlation_id":"ffdfa924-dbb1-4f9f-96a2-ea46ce3a6e29","operation":"api.v1.me","user_id":null,"resource_ids":[]} 
+[2026-12-08 14:15:27] local.NOTICE: auth.login_failed {"correlation_id":"e2a6ff2e-8818-45eb-972d-0fdc88d26347"} 
+[2026-12-08 14:15:27] local.NOTICE: auth.login_failed {"correlation_id":"5ff15d80-eb09-4a55-8c9d-403a79d0e8af"} 
+[2026-12-08 14:15:28] local.INFO: auth.login {"correlation_id":"dba1e7ff-69ba-4980-9d87-58736ed644fa","user_id":3} 
+[2026-12-08 14:15:30] local.INFO: registration.created {"correlation_id":"7f133bbd-6e26-44f3-8e96-4602158dcf24","user_id":3,"event_id":1,"registration_id":24} 
+[2026-12-08 14:15:30] local.WARNING: api.conflict {"correlation_id":"6cc7d652-9b88-4856-8664-f64389bc116c","operation":"api.v1.events.registrations.store","user_id":3,"resource_ids":{"event":1}} 
+[2026-12-08 14:15:31] local.WARNING: api.forbidden {"correlation_id":"79d378fe-91df-4ccf-9c12-fbf8c8994fec","operation":"api.v1.registrations.show","user_id":3,"resource_ids":{"registration":1}} 
+[2026-12-08 14:15:31] local.WARNING: api.forbidden {"correlation_id":"2f1e319c-2601-41f9-a30d-62a84e28e770","operation":"api.v1.registrations.destroy","user_id":3,"resource_ids":{"registration":1}} 
+[2026-12-08 14:15:31] local.WARNING: api.forbidden {"correlation_id":"59d5be15-b7a6-466e-92a3-6cb42de36ab9","operation":"api.v1.events.store","user_id":3,"resource_ids":[]} 
+[2026-12-08 14:15:31] local.INFO: auth.logout {"correlation_id":"2d738dd9-9a83-4dd0-9395-e64ea0d3ecb6","user_id":3} 
+[2026-12-08 14:15:32] local.WARNING: api.unauthenticated {"correlation_id":"904a7e64-cb5e-445d-b86c-97217e9a6ef4","operation":"api.v1.me","user_id":null,"resource_ids":[]} 
+[2026-12-08 14:15:33] local.INFO: auth.login {"correlation_id":"b9128496-f24e-4fd8-8942-0c7dbfc3af30","user_id":1} 
+[2026-12-08 14:15:35] local.WARNING: api.forbidden {"correlation_id":"f7dfaba5-74b4-44d1-87b2-f6aa44371145","operation":"api.v1.events.update","user_id":1,"resource_ids":{"event":7}} 

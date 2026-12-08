@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Event;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,6 +19,7 @@ class EventFactory extends Factory
         $capacity = fake()->numberBetween(10, 80);
 
         return [
+            'organizer_id' => User::factory()->organizer(),
             'title' => fake()->unique()->randomElement(['Robotics', 'Poetry', 'Startup', 'Chess', 'Film', 'Photography', 'Cloud', 'Debate', 'Volunteer', 'Career', 'Esports', 'Art', 'Drone', 'Language', 'Gardening', 'Cooking', 'Astronomy', 'Theatre', 'Data', 'Design', 'Wellness', 'Coding', 'History', 'Dance'])
                 .' '.fake()->randomElement(['Workshop', 'Night', 'Meetup', 'Showcase', 'Clinic', 'Fair']),
             'description' => fake()->sentence(14),

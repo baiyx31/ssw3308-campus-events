@@ -1,4 +1,5 @@
 {{-- Registration form shared by the list page and the detail page.
+     Lab 7: only a logged-in student sees the form; name and email come from the account.
      Everything works as a normal POST form; resources/js/modules/registration-form.js
      only adds hints, counters, the conditional section and live seat checks. --}}
 @php($chosenEvent = old('event_id', $selectedEventId))
@@ -6,6 +7,15 @@
 <section id="register" class="mb-5" aria-labelledby="register-heading">
     <h2 id="register-heading" class="mb-3">Register for an Event</h2>
 
+    @guest
+        <div class="alert alert-info" data-login-required>
+            Please <a href="{{ route('login') }}">log in with your student account</a> to register.
+        </div>
+    @endguest
+    @auth
+    @if (auth()->user()->isOrganizer())
+        <div class="alert alert-secondary" data-organizer-note>Organizer accounts cannot register for events. Log in as a student to register.</div>
+    @else
     @if ($errors->any())
         <div id="error-summary" class="alert alert-danger" role="alert" tabindex="-1" data-error-summary>
             <h3 class="h6">Please fix the following:</h3>
@@ -21,27 +31,9 @@
           data-availability-url="{{ url('/events/__ID__/availability') }}"
           data-simulate="{{ $simulate }}">
         @csrf
-        <div class="col-12 col-md-6">
-            <label for="name" class="form-label">Full name</label>
-            <input type="text" id="name" name="name" value="{{ old('name') }}" minlength="2" maxlength="100" required
-                   autocomplete="name" data-char-count="name-count" data-hint="name-hint"
-                   class="form-control @error('name') is-invalid @enderror"
-                   aria-describedby="name-count name-hint @error('name') name-error @enderror"
-                   @error('name') aria-invalid="true" @enderror>
-            <div id="name-count" class="form-text" data-char-count-output>Up to 100 characters.</div>
-            <div id="name-hint" class="form-text text-danger" data-hint-output></div>
-            @error('name')<div id="name-error" class="invalid-feedback">{{ $message }}</div>@enderror
-        </div>
-
-        <div class="col-12 col-md-6">
-            <label for="email" class="form-label">Email address</label>
-            <input type="email" id="email" name="email" value="{{ old('email') }}" maxlength="255" required
-                   autocomplete="email" data-hint="email-hint"
-                   class="form-control @error('email') is-invalid @enderror"
-                   aria-describedby="email-hint @error('email') email-error @enderror"
-                   @error('email') aria-invalid="true" @enderror>
-            <div id="email-hint" class="form-text text-danger" data-hint-output></div>
-            @error('email')<div id="email-error" class="invalid-feedback">{{ $message }}</div>@enderror
+        <div class="col-12">
+            <p class="mb-0" data-registering-as>Registering as <strong>{{ auth()->user()->name }}</strong> ({{ auth()->user()->email }}).
+                Name and email come from your account.</p>
         </div>
 
         <div class="col-12 col-md-6">
@@ -99,4 +91,6 @@
             <button type="submit" class="btn btn-primary">Register</button>
         </div>
     </form>
+    @endif
+    @endauth
 </section>

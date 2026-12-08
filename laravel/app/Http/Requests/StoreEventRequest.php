@@ -10,7 +10,8 @@ class StoreEventRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; // organizer accounts arrive in Lab 7
+        // Who may create or change an event is decided by EventPolicy in the controller.
+        return true;
     }
 
     /**

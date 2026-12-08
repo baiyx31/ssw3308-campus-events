@@ -6,10 +6,16 @@ use App\Models\Registration;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+/**
+ * Only these fields are accepted. Name and email are NOT inputs any more:
+ * they come from the logged-in student's account (Lab 7).
+ * The Blade form sends event_id; the API takes the event from the URL.
+ */
 class StoreRegistrationRequest extends FormRequest
 {
     public function authorize(): bool
     {
+        // Role checks happen in the controller through RegistrationPolicy.
         return true;
     }
 
@@ -18,21 +24,17 @@ class StoreRegistrationRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            'name' => ['required', 'string', 'min:2', 'max:100'],
-            'email' => [
-                'required', 'string', 'email', 'max:255',
-                // Friendly duplicate check; the database unique key is the final guard.
-                Rule::unique('registrations', 'email')->where('event_id', (int) $this->input('event_id')),
-            ],
-            'event_id' => [
-                'required', 'integer',
-                Rule::exists('events', 'id')->where('status', 'published'),
-            ],
+        $rules = [
             'attendance_mode' => ['required', Rule::in(Registration::ATTENDANCE_MODES)],
             'accessibility_needs' => ['nullable', 'string', 'max:300'],
             'terms' => ['accepted'],
         ];
+
+        if ($this->route('event') === null) {
+            $rules['event_id'] = ['required', 'integer', Rule::exists('events', 'id')->where('status', 'published')];
+        }
+
+        return $rules;
     }
 
     /**
@@ -41,7 +43,6 @@ class StoreRegistrationRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.unique' => 'This email is already registered for this event.',
             'event_id.exists' => 'Please choose one of the open events.',
             'attendance_mode.in' => 'Please choose in person or online.',
             'terms.accepted' => 'You must accept the terms to register.',
@@ -58,13 +59,5 @@ class StoreRegistrationRequest extends FormRequest
             'attendance_mode' => 'attendance mode',
             'accessibility_needs' => 'accessibility needs',
         ];
-    }
-
-    protected function prepareForValidation(): void
-    {
-        $this->merge([
-            'name' => is_string($this->name) ? trim($this->name) : $this->name,
-            'email' => is_string($this->email) ? strtolower(trim($this->email)) : $this->email,
-        ]);
     }
 }
