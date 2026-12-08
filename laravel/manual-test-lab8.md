@@ -28,8 +28,8 @@ jsDelivr). Rows 13–18 need a person.
 | 11 | Console during rows 1–10 | No CSP violations or Vue warnings, only deliberate 4xx lines | 3 deliberate lines only |
 | 12 | Lab 7 browser flow again on this branch | 17 / 17 | 17 / 17 (first run found the CSP blocking the 403 page; fixed) |
 | 13 | `npm audit` on my laptop | Record result in `docs/evidence/lab8/npm-audit-laptop.txt`; fix or justify every high finding | Pass: no high or critical, 5 moderate in test-only packages (see `SECURITY-REVIEW.md`) |
-| 14 | Edge DevTools → Network → `/` → Headers | Same headers as row 1 | To verify on my laptop |
-| 15 | Edge DevTools → Application → Cookies | `campus-events-portal-session` HttpOnly ✓, SameSite Lax | To verify on my laptop |
-| 16 | Row 3 by hand in Edge | Lock message after the sixth try | To verify on my laptop |
-| 17 | `git status` and `git ls-files` on my laptop | No `.env`, `.sql`, `.sqlite`, log files | To verify on my laptop |
-| 18 | Open `storage/logs/laravel.log` after rows 3–10 | `auth.login_failed`, `auth.login_locked`, `api.forbidden` lines with IDs only, no emails or passwords | To verify on my laptop |
+| 14 | Edge DevTools → Network → `/` → Headers | Same headers as row 1 | Pass - nosniff, DENY and CSP headers are there |
+| 15 | Edge DevTools → Application → Cookies | `campus-events-portal-session` HttpOnly ✓, SameSite Lax | Pass - HttpOnly ticked, SameSite Lax |
+| 16 | Row 3 by hand in Edge | Lock message after the sixth try | Pass - locked on the 6th try |
+| 17 | `git status` and `git ls-files` on my laptop | No `.env`, `.sql`, `.sqlite`, log files | Pass - none of these files are tracked |
+| 18 | Open `storage/logs/laravel.log` after rows 3–10 | `auth.login_failed`, `auth.login_locked`, `api.forbidden` lines with IDs only, no emails or passwords | Pass - only event names and ids in the log |
