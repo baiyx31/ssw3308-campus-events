@@ -15,7 +15,7 @@
         <p class="lead">{{ $event['description'] }}</p>
         <dl class="row">
             <dt class="col-sm-3">Date and time</dt>
-            <dd class="col-sm-9">{{ $event['starts_at'] }}</dd>
+            <dd class="col-sm-9">{{ $event['date'] }}, {{ $event['time'] }}</dd>
             <dt class="col-sm-3">Venue</dt>
             <dd class="col-sm-9">{{ $event['venue'] }}</dd>
             <dt class="col-sm-3">Category</dt>

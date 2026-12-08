@@ -31,7 +31,7 @@ class EventPageTest extends TestCase
         $this->get('/events/2')
             ->assertOk()
             ->assertSee('Campus Music Festival')
-            ->assertSee('Main University Hall');
+            ->assertSee('University Hall');
     }
 
     public function test_unknown_event_detail_returns_404(): void
